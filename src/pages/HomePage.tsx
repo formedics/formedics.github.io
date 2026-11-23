@@ -7,7 +7,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { useLocale } from "@/lib/i18n";
-import { NHIF_PDFS, OFFICES, PARTNERS, PRODUCT_AREAS, W } from "@/lib/site";
+import { NHIF_PDFS, OFFICES, PARTNERS, PRODUCT_AREAS, W, img } from "@/lib/site";
 
 const Hero3D = lazy(() => import("@/components/Hero3D").then((m) => ({ default: m.Hero3D })));
 
@@ -117,7 +117,7 @@ function Hero() {
               {[0, 1].map((copy) => (
                 <div key={copy} className="flex shrink-0 items-center gap-5 pr-5" aria-hidden={copy === 1 || undefined}>
                   {PARTNERS.map((p) => (
-                    <img key={p.name} src={`${W}/${p.logo}`} alt={copy === 0 ? p.name : ""} loading="lazy" decoding="async" onError={hideBrokenImage} className="h-14 w-auto rounded-xl object-contain opacity-80 ring-1 ring-foreground/5 transition hover:opacity-100" />
+                    <img key={p.name} src={img(p.logo)} alt={copy === 0 ? p.name : ""} loading="lazy" decoding="async" onError={hideBrokenImage} className="h-14 w-auto rounded-xl object-contain opacity-80 ring-1 ring-foreground/5 transition hover:opacity-100" />
                   ))}
                 </div>
               ))}
@@ -288,7 +288,7 @@ function Products() {
               <motion.div whileHover={{ y: -8, rotate: -1 }} className="h-full">
                 <Link to={path("/products/")} search={{ category: area.category }} className="group flex h-full flex-col items-center justify-center gap-4 rounded-3xl border bg-card p-5 text-center transition-shadow hover:shadow-glow sm:gap-6 sm:p-8">
                   <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-muted transition-transform duration-500 group-hover:scale-110 sm:h-24 sm:w-24">
-                    <img src={`${W}/${area.icon}`} alt="" loading="lazy" className="max-h-16 max-w-16" />
+                    <img src={img(area.icon)} alt="" loading="lazy" className="max-h-16 max-w-16" />
                   </div>
                   <span className="font-display text-sm font-semibold [overflow-wrap:anywhere] sm:text-base">{t.products.categories[area.category]}</span>
                 </Link>

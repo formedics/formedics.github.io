@@ -7,7 +7,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { useLocale } from "@/lib/i18n";
-import { CATEGORIES, PARTNERS, type Category, W } from "@/lib/site";
+import { CATEGORIES, PARTNERS, type Category, img } from "@/lib/site";
 
 export type ProductsSearch = { category?: Category };
 
@@ -98,7 +98,7 @@ export function ProductsPage() {
                   >
                     <a href={p.url} target="_blank" rel="noopener noreferrer" className="block rounded-2xl outline-offset-4">
                       <div className="flex h-28 items-center justify-center rounded-2xl bg-white p-4">
-                        <img src={`${W}/${p.logo}`} alt={`${p.name} logo`} loading="lazy" className="max-h-20 max-w-full object-contain transition-transform duration-500 group-hover:scale-105" />
+                        <img src={img(p.logo)} alt={`${p.name} logo`} loading="lazy" className="max-h-20 max-w-full object-contain transition-transform duration-500 group-hover:scale-105" />
                       </div>
                       <h2 className="font-display mt-5 text-lg font-semibold">{p.name}</h2>
                     </a>

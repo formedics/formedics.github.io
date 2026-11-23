@@ -46,72 +46,80 @@ export const OFFICES: Office[] = [
   {
     code: "EE",
     address: "Veskiposti 2, 10138 Tallinn, Estonia",
-    phone: "+372 591 952 90",
-    phoneHref: "tel:+37259195290",
-    email: "rep@formedics.ee",
+    phone: "+372 5860 0978",
+    phoneHref: "tel:+37258600978",
+    email: "milana@formedics.ee",
     maps: "Veskiposti 2, Tallinn, Estonia",
   },
 ];
 
 /** Product categories used to filter partner manufacturers (English keys; labels come from the dictionaries). */
 export const CATEGORIES = [
-  "Endoscopic medicine",
+  "Cardiac surgery",
+  "ENT, pulmonology and endoscopy",
   "Hand surgery",
   "Heart rhythm management",
   "Interventional cardiology",
+  "Interventional neuroradiology",
   "Interventional radiology",
   "Neurosurgery",
-  "Optics",
   "Orthopedics",
-  "Otorhinolaryngology",
-  "Surgery and intensive therapy",
   "Urology",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 
-/** The seven product areas shown on the homepage: category key + original icon. Names come from the dictionaries, in this order. */
+/** Image source: a WordPress upload path (served from formedics.lt) or a root path in /public. */
+export const img = (path: string) => (path.startsWith("/") ? path : `${W}/${path}`);
+
+/** The seven product areas shown on the homepage: category key + icon. Names come from the dictionaries, in this order. */
 export const PRODUCT_AREAS: { category: Category; icon: string }[] = [
   { category: "Interventional cardiology", icon: "2014/11/Intervencine-kardiologija_logo.png" },
   { category: "Interventional radiology", icon: "2014/11/Intervencine-radiologija_logo.png" },
-  { category: "Endoscopic medicine", icon: "2014/11/Endoskopine-medicina_logo.png" },
+  { category: "Interventional neuroradiology", icon: "/partners/icon-neuroradiology.svg" },
+  { category: "Cardiac surgery", icon: "2014/11/Chirurgija-logo.png" },
+  { category: "ENT, pulmonology and endoscopy", icon: "2014/11/Otolarinolaringologija_logo.png" },
   { category: "Orthopedics", icon: "2014/11/Ortopedija_logo.png" },
-  { category: "Otorhinolaryngology", icon: "2014/11/Otolarinolaringologija_logo.png" },
   { category: "Urology", icon: "2014/11/Urologija_logo.png" },
-  { category: "Surgery and intensive therapy", icon: "2014/11/Chirurgija-logo.png" },
 ];
 
+/** Partner manufacturer; logo is a WordPress upload path or a root path in /public (see img). */
 export type Partner = { name: string; url: string; logo: string; categories: Category[] };
 
+const IC = "Interventional cardiology";
+const IR = "Interventional radiology";
+const INR = "Interventional neuroradiology";
+const ENT = "ENT, pulmonology and endoscopy";
+
 export const PARTNERS: Partner[] = [
-  { name: "Aachen Resonance", url: "http://www.aachen-resonance.com/", logo: "2016/04/Aachen_logo-1.png", categories: ["Interventional cardiology", "Interventional radiology"] },
-  { name: "Acandis GmbH", url: "https://www.acandis.com/start-1-en", logo: "2019/05/acandis-formedics.png", categories: ["Interventional cardiology"] },
-  { name: "Alvimedica", url: "http://www.alvimedica.com/", logo: "2016/04/Alvimedica-CID-logo-1.png", categories: ["Interventional radiology"] },
-  { name: "Asahi Intecc", url: "https://medical.asahi-intecc.com/en/?area=eu", logo: "2016/04/Asahi-Intecc-logo-1.png", categories: ["Interventional cardiology", "Interventional radiology"] },
-  { name: "Audiotechnologies", url: "http://www.audiotechnologies.it/", logo: "2016/04/Audiotechnologies-logo-1.png", categories: ["Otorhinolaryngology"] },
-  { name: "Bess GmbH", url: "http://www.bess.de/", logo: "2016/04/Bees-logo-1.png", categories: ["Surgery and intensive therapy"] },
-  { name: "Biosensors International", url: "http://www.biosensors.com/intl/products-technology-interventional-cardiology", logo: "2016/04/Biosensors-International-logo-1.png", categories: ["Interventional cardiology"] },
-  { name: "Boston Medical Products Inc.", url: "http://www.bosmed.com/", logo: "2016/04/Boston-logo-1.png", categories: ["Surgery and intensive therapy"] },
-  { name: "Cardia Inc.", url: "http://www.cardia.com/products.html", logo: "2016/04/Cardia-Inc-logo-1.png", categories: ["Interventional cardiology"] },
+  { name: "Acandis GmbH", url: "https://www.acandis.com/start-1-en", logo: "2019/05/acandis-formedics.png", categories: [IC, INR] },
+  { name: "AR Baltic Medical", url: "https://www.arbalticmed.com/", logo: "/partners/ar-baltic-medical.png", categories: [IC, IR] },
+  { name: "Artivion", url: "https://artivion.com/", logo: "/partners/artivion.png", categories: ["Cardiac surgery", IR] },
+  { name: "Asahi Intecc", url: "https://www.asahi-intecc.co.jp/en", logo: "2016/04/Asahi-Intecc-logo-1.png", categories: [IC, INR, IR] },
+  { name: "Audiotechnologies", url: "http://www.audiotechnologies.it/", logo: "2016/04/Audiotechnologies-logo-1.png", categories: [ENT] },
+  { name: "Bess GmbH", url: "http://www.bess.de/", logo: "2016/04/Bees-logo-1.png", categories: [ENT] },
+  { name: "Biosensors International", url: "http://www.biosensors.com/intl/products-technology-interventional-cardiology", logo: "2016/04/Biosensors-International-logo-1.png", categories: [IC] },
+  { name: "Boston Medical Products Inc.", url: "http://www.bosmed.com/", logo: "2016/04/Boston-logo-1.png", categories: [ENT] },
+  { name: "Cardia Inc.", url: "http://www.cardia.com/products.html", logo: "2016/04/Cardia-Inc-logo-1.png", categories: [IC] },
   { name: "Ceraver", url: "http://www.ceraver.com/", logo: "2016/04/Ceraver_logo-1.png", categories: ["Orthopedics"] },
-  { name: "CID", url: "http://www.alvimedica.com/", logo: "2016/04/CID.png", categories: ["Interventional radiology"] },
+  { name: "CID", url: "https://cidvascular.com/", logo: "2016/04/CID.png", categories: [IC, IR] },
+  { name: "Concept Medical", url: "https://www.conceptmedical.com/", logo: "/partners/concept-medical.png", categories: [IC, IR] },
   { name: "Implanet", url: "https://www.implanet.com/us/", logo: "2019/02/implanetlogo.png", categories: ["Neurosurgery"] },
-  { name: "InspireMD", url: "http://www.inspiremd.com/en/", logo: "2016/04/InspireMD-logo-1.png", categories: ["Interventional cardiology", "Interventional radiology"] },
-  { name: "JOTEC GmbH", url: "https://www.jotec.com/en/", logo: "2019/05/jotec.png", categories: ["Interventional cardiology"] },
+  { name: "InspireMD", url: "http://www.inspiremd.com/en/", logo: "2016/04/InspireMD-logo-1.png", categories: [IC, IR] },
   { name: "KERIMEDICAL", url: "https://www.kerimedical.com/en/", logo: "2022/03/logo-kerimedical-Retina-02-1.png", categories: ["Hand surgery"] },
-  { name: "KURZ Medical", url: "http://www.kurzmed.de/", logo: "2016/04/Kurz-logo-1.png", categories: ["Otorhinolaryngology"] },
-  { name: "VYTIL", url: "https://www.vytil.com/en", logo: "2016/04/vytil-1.png", categories: ["Endoscopic medicine"] },
-  { name: "Neitz", url: "https://www.neitz.co.jp/en/", logo: "2022/05/neitz_logo.png", categories: ["Optics"] },
-  { name: "Novatech", url: "http://www.novatech.fr/en/metanavigation/bess-group.html", logo: "2016/04/Novatech-logo-1.png", categories: ["Surgery and intensive therapy"] },
-  { name: "OVESCO GmbH", url: "http://www.ovesco.com/", logo: "2016/04/Ovesco_logo-1.png", categories: ["Endoscopic medicine"] },
-  { name: "Penumbra Inc.", url: "http://www.penumbrainc.com/", logo: "2016/04/Penumbra-logo-1.png", categories: ["Interventional radiology"] },
-  { name: "PharmaCept GmbH", url: "http://pharmacept.com/en/", logo: "2019/02/acandis-formedics-copy-1.png", categories: ["Interventional radiology"] },
-  { name: "Philips", url: "https://www.philips.lt/healthcare/e/image-guided-therapy", logo: "2021/01/logo-philips-formedics-1.png", categories: ["Heart rhythm management", "Interventional cardiology", "Interventional radiology"] },
-  { name: "SCW", url: "http://scwmedicath.gmc.globalmarket.com/", logo: "2016/04/SCV-logo-1.png", categories: ["Interventional cardiology"] },
-  { name: "SIS MEDICAL", url: "https://www.sis-medical.com/", logo: "2019/03/sis-logoo.png", categories: ["Interventional cardiology"] },
+  { name: "KURZ Medical", url: "http://www.kurzmed.de/", logo: "2016/04/Kurz-logo-1.png", categories: [ENT] },
+  { name: "Leufen Medical", url: "https://leufen-medical.eu/en/home", logo: "/partners/leufen-medical.svg", categories: [ENT] },
+  { name: "Novatech", url: "https://novatech.fr/en/home", logo: "2016/04/Novatech-logo-1.png", categories: [ENT] },
+  { name: "OVESCO GmbH", url: "http://www.ovesco.com/", logo: "2016/04/Ovesco_logo-1.png", categories: [ENT] },
+  { name: "Penumbra Inc.", url: "http://www.penumbrainc.com/", logo: "2016/04/Penumbra-logo-1.png", categories: [IC, INR, IR] },
+  { name: "PharmaCept GmbH", url: "http://pharmacept.com/en/", logo: "2019/02/acandis-formedics-copy-1.png", categories: [IR] },
+  { name: "Philips", url: "https://www.philips.co.uk/healthcare/image-guided-therapy/devices", logo: "2021/01/logo-philips-formedics-1.png", categories: ["Heart rhythm management", IC, IR] },
+  { name: "SCW", url: "https://scwmed.com/", logo: "2016/04/SCV-logo-1.png", categories: [IC] },
+  { name: "SIS MEDICAL", url: "https://www.sis-medical.com/", logo: "2019/03/sis-logoo.png", categories: [IC] },
   { name: "SMAIO", url: "https://smaio.com/", logo: "2022/03/smaio-1.png", categories: ["Neurosurgery"] },
-  { name: "STERIS Endoscopy", url: "https://www.steris.com", logo: "2016/04/steris-endo.png", categories: ["Endoscopic medicine"] },
-  { name: "Taewoong Medical", url: "https://formedics.lt/Produktai/taewoong-medical/", logo: "2018/12/teawong-logo.png", categories: ["Endoscopic medicine"] },
+  { name: "STERIS Endoscopy", url: "https://www.steris.com", logo: "2016/04/steris-endo.png", categories: [ENT] },
+  { name: "Taewoong Medical", url: "https://www.taewoongmedical.com/in/index.php", logo: "2018/12/teawong-logo.png", categories: [ENT] },
+  { name: "VYTIL", url: "https://www.vytil.com/en", logo: "2016/04/vytil-1.png", categories: [ENT] },
   { name: "Zephyr Surgical Implants", url: "http://www.zsimplants.ch/en/", logo: "2016/04/ZSI-logo-1.png", categories: ["Urology"] },
 ];
 

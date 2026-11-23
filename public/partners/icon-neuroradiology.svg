@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="92" viewBox="0 0 93 92">
+  <circle cx="46.5" cy="46" r="46" fill="#bcd0e5"/>
+  <!-- brain outline -->
+  <path d="M30 50c-5 0-8-4-7-8.5 0.5-3 2.5-5 5-5.5-1-4 1.5-8 5.5-8.5 1-4 5-6.5 9-5.5 2.5-3 7.5-3.5 10.5-0.5 4-1 8 1.5 8.5 5.5 4 0.5 6.5 4.5 5.5 8.5 2.5 1 4 3.5 3.5 6.5-0.5 4-4 6.5-8 6l0 0c-1 3.5-4.5 5.5-8 4.5-2 2.5-6 3-8.5 1-3 2-7 1-8.5-2-4 1-7.5-1-8-4.5z" fill="#fff" stroke="#231f20" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- folds -->
+  <path d="M46.5 28v24M38 33c2 2 2 5 0 7M55 33c-2 2-2 5 0 7M33 45c3-1 6 0 7 2.5M60 45c-3-1-6 0-7 2.5" fill="none" stroke="#231f20" stroke-width="1.3" stroke-linecap="round"/>
+  <!-- brain stem -->
+  <path d="M44 57v9M49 57v9" fill="none" stroke="#231f20" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- catheter / vessel -->
+  <path d="M46.5 78V62c0-4 4-6 6-9s1-7 4-9" fill="none" stroke="#32b4fa" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="56.5" cy="44" r="2.2" fill="#32b4fa"/>
+</svg>
