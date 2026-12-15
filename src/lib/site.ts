@@ -1,10 +1,12 @@
 /**
  * Language-neutral site data mirrored from formedics.lt: offices, partner
  * manufacturers, product areas and photos. All wording lives in src/lib/content.
- * Images are served from the original WordPress uploads, as on the live site.
+ * Images and PDFs taken over from the old WordPress site live in public/wp-content/uploads,
+ * at their original paths, so links to them keep working once the domain points here.
  */
 
-export const W = "https://formedics.lt/wp-content/uploads";
+/** Folder of the files taken over from the old site; paths below are relative to it. */
+export const W = "/wp-content/uploads";
 
 export type OfficeCode = "LT" | "LV" | "EE";
 
@@ -69,7 +71,7 @@ export const CATEGORIES = [
 
 export type Category = (typeof CATEGORIES)[number];
 
-/** Image source: a WordPress upload path (served from formedics.lt) or a root path in /public. */
+/** Image source: a path inside the uploads folder (see W) or a root path in /public. */
 export const img = (path: string) => (path.startsWith("/") ? path : `${W}/${path}`);
 
 /** The seven product areas shown on the homepage: category key + icon. Names come from the dictionaries, in this order. */
@@ -83,7 +85,7 @@ export const PRODUCT_AREAS: { category: Category; icon: string }[] = [
   { category: "Urology", icon: "2014/11/Urologija_logo.png" },
 ];
 
-/** Partner manufacturer; logo is a WordPress upload path or a root path in /public (see img). */
+/** Partner manufacturer; logo is a path inside the uploads folder or a root path in /public (see img). */
 export type Partner = { name: string; url: string; logo: string; categories: Category[] };
 
 const IC = "Interventional cardiology";

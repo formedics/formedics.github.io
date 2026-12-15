@@ -176,7 +176,7 @@ function About() {
   );
 }
 
-/** The partner thumbnails come from formedics.lt; a tile that fails to load is dropped rather than shown broken. */
+/** A partner tile that fails to load is dropped rather than shown broken. */
 const hideBrokenImage = (e: SyntheticEvent<HTMLImageElement>) => {
   e.currentTarget.style.display = "none";
 };
