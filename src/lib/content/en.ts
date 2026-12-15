@@ -3,12 +3,12 @@ import type { Dict } from "./types";
 /** English content, as on formedics.lt (only clear grammatical slips fixed). */
 export const EN: Dict = {
   htmlLang: "en",
-  nav: { home: "Homepage", about: "About", policy: "Policy", products: "Products", social: "Social Responsibility", contacts: "Contacts" },
+  nav: { home: "Homepage", about: "About", policy: "Policy", products: "Products", contacts: "Contacts" },
   menu: { open: "Open menu", close: "Close menu", language: "Language", switchTo: "Lietuvių kalba" },
   meta: {
     home: { title: "Formedics — Medical devices for the Baltics", description: "Formedics, UAB supplies safe, high-quality medical devices to healthcare institutions in Lithuania, Latvia and Estonia." },
     products: { title: "Products — Formedics", description: "Partner manufacturers whose medical devices Formedics supplies across the Baltic countries, by product category." },
-    social: { title: "Social Responsibility — Formedics", description: "How the Formedics team supports child care, youth education and charity initiatives in Lithuania." },
+    policy: { title: "Company policy — Formedics", description: "Formedics company policy: our quality and environmental commitments under ISO 9001 and ISO 14001." },
     contacts: { title: "Contacts — Formedics", description: "Formedics offices in Vilnius, Rīga and Tallinn: addresses, phone numbers and e-mail." },
   },
   hero: {
@@ -21,10 +21,10 @@ export const EN: Dict = {
     years: "25+ years",
     yearsSub: "trusted Baltic partner",
     iso: "ISO 9001 · 14001",
-    mapAria: "Animated 3D map of Lithuania, Latvia and Estonia: glowing links carry light between Vilnius, Riga and Tallinn, and regional hubs connect to each capital",
+    mapAria: "Animated 3D map of Lithuania, Latvia and Estonia: lines run from the head office in Vilnius to Riga and Tallinn",
     partners: "Our partners",
   },
-  countries: { LT: "Lithuania", LV: "Latvia", EE: "Estonia" },
+  mapLabels: { LT: "Vilnius (Lithuania) – Head office", LV: "Riga (Latvia)", EE: "Tallinn (Estonia)" },
   about: {
     eyebrow: "About us",
     title: "Our attitude to our work",
@@ -73,7 +73,6 @@ export const EN: Dict = {
       "These are fundamental principles that we always comply with when choosing which products of our partner-manufacturers to supply. There is no doubt that even manufacturers make mistakes, especially when looking for innovative solutions, but the values of our company are based on a business philosophy that puts responsibility, patient safety and effectiveness first.",
     pageIntro: "We supply only safe, high-quality, and effective medical products. Browse our partner manufacturers by product category.",
     all: "All",
-    showing: (n, category) => `Showing ${n} ${n === 1 ? "partner" : "partners"}${category ? ` in ${category}` : ""}`,
     visit: "Visit website ↗",
     contact: "Contact us",
     categories: {
@@ -129,77 +128,10 @@ export const EN: Dict = {
     mapConsent: "The map is provided by Google Maps and loads only with your consent to functional cookies.",
     loadMap: "Load map",
   },
-  social: {
-    intro: [
-      "We cannot focus only on our own success or on that of our immediate environment. For various reasons, there are many sensitive issues in the world, and they often cause hatred, discontent, and even violent outbreaks. These often stem from our childhood and adolescence environment and experiences, which form our perception of the world and dictate our actions throughout the rest of our lives.",
-      "Our whole team feels the responsibility and the need to contribute to the child care and youth education institutions of Lithuania. We try as much as we can to support such activities, and our support is not limited to financial contributions – we believe that there are many other things that we can share with these children and youth. With our participation we want to give them a belief in kindness and in their own potential to grow up as strong and good people.",
-    ],
-    photoAlt: (title, n) => `${title} – photo ${n}`,
-    entries: [
-      {
-        id: "rotary-2021",
-        title: "Thank-you from the Vilnius St. Christopher Rotary Club",
-        date: "March 2021",
-        paragraphs: [
-          "We sincerely thank Vytautas Pranulis and UAB Formedics for the significant financial support contributing to our professional self-awareness project “FROM BENEFITS TO A PROFESSION”.",
-          "The aim of this project is to help children from foster homes understand the importance of a trade, work and a profession in life. Only by having a trade, an acquired profession and an income earned through everyday work does a person become independent and able to live and make decisions on their own.",
-          "The project is carried out through continuous training with professional career specialists who accompany, teach and advise the foster home children on their personal career planning path. Visits to companies are also organised for the young people to show them a real working environment and different trades and professions.",
-          "A heartfelt thank-you from the Vilnius St. Christopher Rotary Club and the children of the Antazavė children’s home.",
-        ],
-      },
-      {
-        id: "christmas-games-2019",
-        title: "We support sports and responsible future generations",
-        date: "December 2019",
-        paragraphs: [
-          "The good news is that Formedics had an opportunity to contribute with a socially responsible event, “Christmas Games.”",
-          "The event has already become a cherished tradition that not only develops children’s awareness of sport as a great form of leisure; it encourages preparation and performance throughout the year. The event also develops team spirit, mutual trust, and brings many good emotions before Christmas.",
-        ],
-      },
-      {
-        id: "maltese-soup-2018",
-        title: "Charity event to support lonely and forgotten people",
-        date: "December 2018",
-        paragraphs: [
-          "„Formedics“ continues its socially responsible activities. On December 14, 2018, the Formedics team, together with other major Lithuanian companies, took part in the charity event „Maltiečių sriuba“.",
-          "The Formedics team served soup to passers-by in the centre of Vilnius and asked for donations in return.",
-          "The donations are used to support lonely and elderly people throughout the whole year.",
-        ],
-      },
-      {
-        id: "leader-club-2017",
-        title: "Formedics meets the youth Leader Club",
-        date: "October 2017",
-        paragraphs: [
-          "The company Formedics continues its socially responsible activity. On October 8, 2017, the head of the company Formedics met the members of the Leader Club of Vilnius Simonas Daukantas Progymnasium.",
-          "It is a group of initiative-taking and curious students, and it is also a great initiative. During the meeting, the investor and head of the company Formedics, Vytautas Pranulis, shared with the members of the Leader Club his knowledge, insights and advice on how to encourage one’s own creativity, enterprise and ability to pursue one’s goals. Everyone’s responsible contribution to the development of contemporary youth will guarantee a more sustainable future for Lithuania.",
-        ],
-      },
-      {
-        id: "happy-children-2016",
-        title: "Social project “Happy children = children around us”",
-        date: "August 2016",
-        paragraphs: [
-          "We support the idea of the painters, brothers Algirdas and Remigijus Gataveckai: abandoned children do not need plush-toy love; what they need is a family and loving people.",
-          "With our own labour and resources, we contributed to and helped to create the social artwork on a house wall in Vilnius. Inspired by the noble purpose and the successful realisation of the idea, we will continue to implement such initiatives.",
-          "We hope it will inspire you to do good works too.",
-        ],
-      },
-      {
-        id: "scholarship-2015",
-        title: "Support for a scholarship fund for socially disadvantaged youth",
-        date: "December 2015",
-        paragraphs: [
-          "For us it is important that young and talented people be able to acquire a proper education and build their future. Therefore, we have provided support for young people from poor families to study at ISM University. One of the recipients of a social scholarship thanked us in the following words: “You have given me an opportunity to become part of the ISM community. The dreams of people like me can come true thanks to people like you.” This thank-you note motivated our company to grow and develop even more so that we can continue providing help where there is a real need.",
-        ],
-      },
-    ],
-  },
   footer: {
     tagline: "Dedication towards your success! Medical devices for healthcare institutions in Lithuania, Latvia and Estonia.",
     certified: "SGS certified client",
     rights: "All rights reserved",
-    terms: "Terms of Use",
     cookieSettings: "Cookie settings",
     navAria: "Footer",
   },

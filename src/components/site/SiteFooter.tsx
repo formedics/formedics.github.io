@@ -9,9 +9,8 @@ export function SiteFooter() {
   const nav: { label: string; to: SitePath; hash?: string }[] = [
     { label: t.nav.home, to: "/" },
     { label: t.nav.about, to: "/", hash: "about" },
-    { label: t.nav.policy, to: "/", hash: "policy" },
+    { label: t.nav.policy, to: "/policy/" },
     { label: t.nav.products, to: "/products/" },
-    { label: t.nav.social, to: "/social-responsibility/" },
     { label: t.nav.contacts, to: "/contacts/" },
   ];
 
@@ -78,7 +77,7 @@ export function SiteFooter() {
 
         <nav aria-label={t.footer.navAria} className="mt-14 flex flex-wrap gap-x-6 gap-y-2 border-t border-navy-foreground/10 pt-8 text-sm">
           {nav.map((n) => (
-            <Link key={n.label} to={path(n.to)} {...(n.hash ? { hash: n.hash } : {})} className="text-navy-foreground/70 transition hover:text-teal">
+            <Link key={n.label} to={path(n.to)} {...(n.hash ? { hash: n.hash } : {})} activeOptions={{ exact: true }} className="text-navy-foreground/70 transition hover:text-teal">
               {n.label}
             </Link>
           ))}
@@ -88,14 +87,9 @@ export function SiteFooter() {
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} UAB Formedics · {t.footer.rights}
           </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <button type="button" onClick={openConsentSettings} className="transition hover:text-teal">
-              {t.footer.cookieSettings}
-            </button>
-            <a href="https://formedics.lt/terms-and-conditions/" className="transition hover:text-teal">
-              {t.footer.terms}
-            </a>
-          </div>
+          <button type="button" onClick={openConsentSettings} className="transition hover:text-teal">
+            {t.footer.cookieSettings}
+          </button>
         </div>
       </div>
     </footer>

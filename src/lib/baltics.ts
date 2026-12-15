@@ -1,6 +1,6 @@
 /**
  * The three Baltic markets Formedics serves.
- * They deliberately share one colour: no country may look like the centre of the company.
+ * They share one colour; the head office in Vilnius stands out by the size of its dot (see Hero3D).
  * Kept in its own module: it must stay importable from server-rendered code.
  */
 export type Baltic = {

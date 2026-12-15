@@ -14,8 +14,8 @@ export const SITE_ORIGIN = ((import.meta.env["VITE_SITE_ORIGIN"] as string | und
 export type Locale = "en" | "lt";
 
 // Paths end with a slash: the static build writes <route>/index.html and the router uses trailingSlash: "always".
-export type SitePath = "/" | "/products/" | "/social-responsibility/" | "/contacts/";
-export type RoutePath = SitePath | "/lt/" | "/lt/products/" | "/lt/social-responsibility/" | "/lt/contacts/";
+export type SitePath = "/" | "/products/" | "/policy/" | "/contacts/";
+export type RoutePath = SitePath | "/lt/" | "/lt/products/" | "/lt/policy/" | "/lt/contacts/";
 
 export const DICT: Record<Locale, Dict> = { en: EN, lt: LT };
 
@@ -27,7 +27,7 @@ export function localeFromPath(pathname: string): Locale {
 export function stripLocale(pathname: string): SitePath {
   const p = pathname === "/lt" ? "/" : pathname.startsWith("/lt/") ? pathname.slice(3) : pathname;
   const clean = p.replace(/\/+$/, "") + "/";
-  return (["/", "/products/", "/social-responsibility/", "/contacts/"].includes(clean) ? clean : "/") as SitePath;
+  return (["/", "/products/", "/policy/", "/contacts/"].includes(clean) ? clean : "/") as SitePath;
 }
 
 export function localized(locale: Locale, path: SitePath): RoutePath {

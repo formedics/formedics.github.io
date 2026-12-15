@@ -11,12 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as PolicyRouteImport } from './routes/policy'
 import { Route as ProductsRouteImport } from './routes/products'
-import { Route as SocialResponsibilityRouteImport } from './routes/social-responsibility'
 import { Route as LtIndexRouteImport } from './routes/lt/index'
 import { Route as LtContactsRouteImport } from './routes/lt/contacts'
+import { Route as LtPolicyRouteImport } from './routes/lt/policy'
 import { Route as LtProductsRouteImport } from './routes/lt/products'
-import { Route as LtSocialResponsibilityRouteImport } from './routes/lt/social-responsibility'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,14 +28,14 @@ const ContactsRoute = ContactsRouteImport.update({
   path: '/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PolicyRoute = PolicyRouteImport.update({
+  id: '/policy',
+  path: '/policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SocialResponsibilityRoute = SocialResponsibilityRouteImport.update({
-  id: '/social-responsibility',
-  path: '/social-responsibility',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LtIndexRoute = LtIndexRouteImport.update({
@@ -48,46 +48,46 @@ const LtContactsRoute = LtContactsRouteImport.update({
   path: '/lt/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LtPolicyRoute = LtPolicyRouteImport.update({
+  id: '/lt/policy',
+  path: '/lt/policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LtProductsRoute = LtProductsRouteImport.update({
   id: '/lt/products',
   path: '/lt/products',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LtSocialResponsibilityRoute = LtSocialResponsibilityRouteImport.update({
-  id: '/lt/social-responsibility',
-  path: '/lt/social-responsibility',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/policy': typeof PolicyRoute
   '/products': typeof ProductsRoute
-  '/social-responsibility': typeof SocialResponsibilityRoute
   '/lt/contacts': typeof LtContactsRoute
+  '/lt/policy': typeof LtPolicyRoute
   '/lt/products': typeof LtProductsRoute
-  '/lt/social-responsibility': typeof LtSocialResponsibilityRoute
   '/lt/': typeof LtIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/policy': typeof PolicyRoute
   '/products': typeof ProductsRoute
-  '/social-responsibility': typeof SocialResponsibilityRoute
   '/lt/contacts': typeof LtContactsRoute
+  '/lt/policy': typeof LtPolicyRoute
   '/lt/products': typeof LtProductsRoute
-  '/lt/social-responsibility': typeof LtSocialResponsibilityRoute
   '/lt': typeof LtIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/policy': typeof PolicyRoute
   '/products': typeof ProductsRoute
-  '/social-responsibility': typeof SocialResponsibilityRoute
   '/lt/contacts': typeof LtContactsRoute
+  '/lt/policy': typeof LtPolicyRoute
   '/lt/products': typeof LtProductsRoute
-  '/lt/social-responsibility': typeof LtSocialResponsibilityRoute
   '/lt/': typeof LtIndexRoute
 }
 export interface FileRouteTypes {
@@ -95,42 +95,42 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contacts'
+    | '/policy'
     | '/products'
-    | '/social-responsibility'
     | '/lt/contacts'
+    | '/lt/policy'
     | '/lt/products'
-    | '/lt/social-responsibility'
     | '/lt/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contacts'
+    | '/policy'
     | '/products'
-    | '/social-responsibility'
     | '/lt/contacts'
+    | '/lt/policy'
     | '/lt/products'
-    | '/lt/social-responsibility'
     | '/lt'
   id:
     | '__root__'
     | '/'
     | '/contacts'
+    | '/policy'
     | '/products'
-    | '/social-responsibility'
     | '/lt/contacts'
+    | '/lt/policy'
     | '/lt/products'
-    | '/lt/social-responsibility'
     | '/lt/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactsRoute: typeof ContactsRoute
+  PolicyRoute: typeof PolicyRoute
   ProductsRoute: typeof ProductsRoute
-  SocialResponsibilityRoute: typeof SocialResponsibilityRoute
   LtContactsRoute: typeof LtContactsRoute
+  LtPolicyRoute: typeof LtPolicyRoute
   LtProductsRoute: typeof LtProductsRoute
-  LtSocialResponsibilityRoute: typeof LtSocialResponsibilityRoute
   LtIndexRoute: typeof LtIndexRoute
 }
 
@@ -150,18 +150,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/policy': {
+      id: '/policy'
+      path: '/policy'
+      fullPath: '/policy'
+      preLoaderRoute: typeof PolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products': {
       id: '/products'
       path: '/products'
       fullPath: '/products'
       preLoaderRoute: typeof ProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/social-responsibility': {
-      id: '/social-responsibility'
-      path: '/social-responsibility'
-      fullPath: '/social-responsibility'
-      preLoaderRoute: typeof SocialResponsibilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lt/': {
@@ -178,18 +178,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LtContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lt/policy': {
+      id: '/lt/policy'
+      path: '/lt/policy'
+      fullPath: '/lt/policy'
+      preLoaderRoute: typeof LtPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lt/products': {
       id: '/lt/products'
       path: '/lt/products'
       fullPath: '/lt/products'
       preLoaderRoute: typeof LtProductsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lt/social-responsibility': {
-      id: '/lt/social-responsibility'
-      path: '/lt/social-responsibility'
-      fullPath: '/lt/social-responsibility'
-      preLoaderRoute: typeof LtSocialResponsibilityRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -198,11 +198,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactsRoute: ContactsRoute,
+  PolicyRoute: PolicyRoute,
   ProductsRoute: ProductsRoute,
-  SocialResponsibilityRoute: SocialResponsibilityRoute,
   LtContactsRoute: LtContactsRoute,
+  LtPolicyRoute: LtPolicyRoute,
   LtProductsRoute: LtProductsRoute,
-  LtSocialResponsibilityRoute: LtSocialResponsibilityRoute,
   LtIndexRoute: LtIndexRoute,
 }
 export const routeTree = rootRouteImport

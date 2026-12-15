@@ -15,3 +15,16 @@
   darwin entries). `npm install` on a machine with `node_modules` present can drop the
   other platforms; if the lock diff removes them, regenerate it from a clean directory
   with only `package.json` and `.npmrc` (`npm install --package-lock-only`).
+
+## Agents and models (Claude Code)
+
+For every change request in this project:
+
+- **Orchestrator: Opus.** The main chat plans the change, splits the work and puts it together.
+- **Helpers: as many as the change needs, each sized to its task** (Haiku for a plain search,
+  Sonnet for page checks and simple edits, Opus for harder code). A small change may need none.
+  Two agents never edit the same file at the same time.
+- **Final review: Fable.** Before pushing, a fresh Fable agent that did not write the change
+  reviews the full diff against the request. Real problems are fixed first.
+- **Final verification: Fable.** After the deploy, a Fable agent checks the live site against
+  every point of the request, in both languages, on desktop and phone widths.

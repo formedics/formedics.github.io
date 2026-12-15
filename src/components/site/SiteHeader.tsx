@@ -21,9 +21,8 @@ export function SiteHeader() {
   const nav: { label: string; to: SitePath; hash?: string }[] = [
     { label: t.nav.home, to: "/" },
     { label: t.nav.about, to: "/", hash: "about" },
-    { label: t.nav.policy, to: "/", hash: "policy" },
+    { label: t.nav.policy, to: "/policy/" },
     { label: t.nav.products, to: "/products/" },
-    { label: t.nav.social, to: "/social-responsibility/" },
     { label: t.nav.contacts, to: "/contacts/" },
   ];
 
@@ -83,9 +82,9 @@ export function SiteHeader() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "bg-background/85 shadow-lg backdrop-blur-xl" : "bg-transparent"}`}>
       <motion.div style={{ scaleX: progress }} className="bg-gradient-brand absolute bottom-0 left-0 h-0.5 w-full origin-left" />
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-        <Link to={path("/")} className="shrink-0 rounded-lg px-2 py-1" aria-label="Formedics">
-          <img src="/formedics-logo.svg" alt="Formedics" width={735} height={100} className="h-8 w-auto sm:h-9" />
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-4 sm:gap-4 sm:px-6">
+        <Link to={path("/")} activeOptions={{ exact: true }} className="min-w-0 rounded-lg py-1 sm:shrink-0 sm:px-2" aria-label="Formedics">
+          <img src="/formedics-logo.svg" alt="Formedics" width={735} height={100} className="h-auto w-36 sm:h-9 sm:w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main">
@@ -94,6 +93,7 @@ export function SiteHeader() {
               key={n.label}
               to={path(n.to)}
               {...(n.hash ? { hash: n.hash } : {})}
+              activeOptions={{ exact: true }}
               className={`group relative whitespace-nowrap px-3 py-2 text-sm font-semibold transition 2xl:px-4 ${isActive(n.to, n.hash) ? "text-primary" : "text-foreground"}`}
             >
               {n.label}
@@ -105,7 +105,7 @@ export function SiteHeader() {
           <span className="ml-3">{langSwitch()}</span>
         </nav>
 
-        <div className="flex items-center gap-3 xl:hidden">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3 xl:hidden">
           {langSwitch()}
           <button
             aria-label={open ? t.menu.close : t.menu.open}
@@ -137,6 +137,7 @@ export function SiteHeader() {
                 <Link
                   to={path(n.to)}
                   {...(n.hash ? { hash: n.hash } : {})}
+                  activeOptions={{ exact: true }}
                   onClick={() => setOpen(false)}
                   className={`font-display block border-b border-navy-foreground/10 px-6 py-4 text-xl ${isActive(n.to, n.hash) ? "text-teal" : "text-navy-foreground"}`}
                 >

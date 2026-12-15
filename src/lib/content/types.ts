@@ -2,14 +2,12 @@ import type { Category } from "../site";
 
 export type Meta = { title: string; description: string };
 
-export type SocialEntryText = { id: string; title: string; date: string; paragraphs: string[] };
-
 /** Every user-facing string on the site, per language. Data (logos, addresses, numbers) lives in src/lib/site.ts. */
 export type Dict = {
   htmlLang: string;
-  nav: { home: string; about: string; policy: string; products: string; social: string; contacts: string };
+  nav: { home: string; about: string; policy: string; products: string; contacts: string };
   menu: { open: string; close: string; language: string; switchTo: string };
-  meta: { home: Meta; products: Meta; social: Meta; contacts: Meta };
+  meta: { home: Meta; products: Meta; policy: Meta; contacts: Meta };
   hero: {
     eyebrow: string;
     /** headline words; words from `highlightFrom` on are rendered in the brand gradient */
@@ -25,7 +23,8 @@ export type Dict = {
     /** label of the partner-logo strip at the foot of the hero */
     partners: string;
   };
-  countries: { LT: string; LV: string; EE: string };
+  /** labels beside the capitals on the hero map */
+  mapLabels: { LT: string; LV: string; EE: string };
   about: {
     eyebrow: string;
     title: string;
@@ -55,7 +54,6 @@ export type Dict = {
     statementText: string;
     pageIntro: string;
     all: string;
-    showing: (n: number, category: string | null) => string;
     visit: string;
     contact: string;
     categories: Record<Category, string>;
@@ -83,8 +81,7 @@ export type Dict = {
   };
   offices: { LT: string; LV: string; EE: string; companyCode: string; vat: string; phone: string; fax: string; email: string; lvNote: string };
   contacts: { intro: string; headOffice: string; openMaps: string; mapTitle: string; mapConsent: string; loadMap: string };
-  social: { intro: string[]; photoAlt: (title: string, n: number) => string; entries: SocialEntryText[] };
-  footer: { tagline: string; certified: string; rights: string; terms: string; cookieSettings: string; navAria: string };
+  footer: { tagline: string; certified: string; rights: string; cookieSettings: string; navAria: string };
   cookies: {
     title: string;
     text: string;

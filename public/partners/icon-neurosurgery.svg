@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="92" viewBox="0 0 93 92">
+  <circle cx="46.5" cy="46" r="46" fill="#bcd0e5"/>
+  <!-- vertebrae with their spinous processes -->
+  <g fill="#fff" stroke="#231f20" stroke-width="1.7" stroke-linejoin="round">
+    <path transform="translate(43 18) rotate(-8)" d="M-10-4.2Q0-2.4 10-4.2L12.5-3 23 2.5Q24.5 5 21.5 5L10 4.2Q0 2.4-10 4.2Q-8.4 0-10-4.2Z"/>
+    <path transform="translate(40.5 30.5) rotate(-4)" d="M-10-4.2Q0-2.4 10-4.2L12.5-3 23 2.5Q24.5 5 21.5 5L10 4.2Q0 2.4-10 4.2Q-8.4 0-10-4.2Z"/>
+    <path transform="translate(40 43.5) rotate(3)" d="M-10-4.2Q0-2.4 10-4.2L12.5-3 23 2.5Q24.5 5 21.5 5L10 4.2Q0 2.4-10 4.2Q-8.4 0-10-4.2Z"/>
+    <path transform="translate(42 56.5) rotate(9)" d="M-10-4.2Q0-2.4 10-4.2L12.5-3 23 2.5Q24.5 5 21.5 5L10 4.2Q0 2.4-10 4.2Q-8.4 0-10-4.2Z"/>
+    <path transform="translate(46 69) rotate(13)" d="M-10-4.2Q0-2.4 10-4.2L12.5-3 23 2.5Q24.5 5 21.5 5L10 4.2Q0 2.4-10 4.2Q-8.4 0-10-4.2Z"/>
+  </g>
+  <!-- discs -->
+  <g fill="none" stroke="#32b4fa" stroke-width="2.6" stroke-linecap="round">
+    <path transform="translate(41.75 24.25) rotate(-6)" d="M-7.5 0h15"/>
+    <path transform="translate(40.25 37) rotate(-0.5)" d="M-7.5 0h15"/>
+    <path transform="translate(41 50) rotate(6)" d="M-7.5 0h15"/>
+    <path transform="translate(44 62.75) rotate(11)" d="M-7.5 0h15"/>
+  </g>
+</svg>

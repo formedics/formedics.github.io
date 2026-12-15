@@ -7,9 +7,10 @@ import { MAP_CITIES, MAP_DOTS } from "@/lib/baltic-map";
 
 /**
  * "Baltic network": a tilted dot-matrix map of Lithuania, Latvia and Estonia.
- * All three countries share one colour. A single blue pulse tours the capitals:
- * it starts in Vilnius, rolls out over Lithuania, runs along the arc to Riga,
- * then to Tallinn, and back to Vilnius. Regional hubs feed into their capital.
+ * All three countries share one colour; the head office, Vilnius, has the biggest
+ * dot and the only two lines between capitals start there. A blue pulse starts in
+ * Vilnius and runs to Riga, then starts in Vilnius again and runs to Tallinn, over
+ * and over. Regional hubs feed into their capital.
  * The whole plate can be dragged (mouse) and sways with the pointer.
  */
 
@@ -17,7 +18,7 @@ const SCALE = 2.45; // map units (normalised to 1) -> scene units
 const WHITE = new THREE.Color("#ffffff");
 const BASE = new THREE.Color(MAP_COLOR);
 const PULSE = new THREE.Color(PULSE_COLOR);
-/** In pulse order; the index is also the country index used in the map data. */
+/** The head office first; the index is also the country index used in the map data. */
 const CAPITALS = ["Vilnius", "Riga", "Tallinn"] as const;
 const HUBS = ["Kaunas", "Klaipėda", "Daugavpils", "Liepāja", "Tartu", "Pärnu"] as const;
 
@@ -29,15 +30,19 @@ function cityPos(name: CityName) {
   return new THREE.Vector3(x * SCALE, 0, -y * SCALE);
 }
 
-/** The pulse tour: seconds per capital, of which the last part is spent travelling to the next one. */
-const STEP = 3;
-const TRAVEL = 1.3;
-const TOUR = STEP * CAPITALS.length;
+/** The pulse: every LEG seconds it starts in Vilnius, leaves LEAVE seconds later and travels for TRAVEL seconds, to Riga and Tallinn in turn. */
+const LEG = 5;
+const LEAVE = 1.4;
+const TRAVEL = 1.4;
+const CYCLE = LEG * 2;
 /** Seconds the wave needs to roll from a capital to the far edge of its country. */
 const SPREAD = 1.5;
 
-/** Seconds since the pulse last reached capital `i` (Vilnius is reached at t = 0). */
-const sincePulse = (t: number, i: number) => (((t - i * STEP) % TOUR) + TOUR) % TOUR;
+const mod = (v: number, m: number) => ((v % m) + m) % m;
+/** Seconds since the pulse last set off on the leg to capital `to` (1 = Riga, 2 = Tallinn). */
+const sinceLeg = (t: number, to: number) => mod(t - (to - 1) * LEG, CYCLE);
+/** Seconds since the pulse last reached capital `i`; Vilnius is lit at the start of every leg. */
+const sincePulse = (t: number, i: number) => (i === 0 ? mod(t, LEG) : mod(sinceLeg(t, i) - LEAVE - TRAVEL, CYCLE));
 /** How lit a capital is: a quick attack, then a slow fade while the pulse moves on. */
 const pulseHeat = (since: number) => Math.min(1, since / 0.18) * Math.exp(-Math.max(0, since - 0.9) / 0.6);
 
@@ -166,7 +171,7 @@ function Rig({ children }: { children: React.ReactNode }) {
   });
 
   return (
-    <group ref={tiltGroup} position={[0, -0.12, 0]}>
+    <group ref={tiltGroup} position={[0, 0.14, 0]}>
       <group ref={yawGroup}>{children}</group>
     </group>
   );
@@ -341,16 +346,16 @@ function HubLink({ from, to, country, lift, speed, hover }: { from: CityName; to
   );
 }
 
-/** One leg of the pulse tour: a calm arc that the blue pulse runs along from capital `leg` to the next one. */
-function PulseArc({ leg, lift }: { leg: number; lift: number }) {
-  const curve = useArc(CAPITALS[leg]!, CAPITALS[(leg + 1) % CAPITALS.length]!, lift);
+/** Line from the head office to capital `to`: a calm arc that the blue pulse runs along on its leg. */
+function PulseArc({ to, lift }: { to: 1 | 2; lift: number }) {
+  const curve = useArc(CAPITALS[0], CAPITALS[to], lift);
   const uniforms = useMemo(() => ({ uHead: { value: -1 }, uBase: { value: BASE }, uPulse: { value: PULSE } }), []);
   const packet = useRef<THREE.Group>(null);
   const glow = useGlowTexture();
 
   useFrame(({ clock }) => {
-    // leaves TRAVEL seconds before the next capital's turn; beyond 1 the tail is still fading out
-    const head = (sincePulse(clock.getElapsedTime(), leg) - (STEP - TRAVEL)) / TRAVEL;
+    // beyond 1 the tail is still fading out
+    const head = (sinceLeg(clock.getElapsedTime(), to) - LEAVE) / TRAVEL;
     uniforms.uHead.value = head;
     const g = packet.current;
     if (!g) return;
@@ -394,9 +399,17 @@ function PulseArc({ leg, lift }: { leg: number; lift: number }) {
   );
 }
 
-/** Capital: glass core, light pillar, ground rings and HTML label; turns blue and sends out rings while the pulse is here. */
+/** Dot radius, halo size, and where the label sits relative to the dot (in label widths/heights, plus a gap: dx in px, dy as a share of the map, which the dot grows with), per capital. */
+const CAPITAL_STYLE = [
+  { dot: 0.14, halo: 1.3, label: { x: -0.15, y: 0, dx: 0, dy: 0.046 } }, // Vilnius: below, clear of the "25+" badge on the left
+  { dot: 0.07, halo: 0.7, label: { x: -1, y: -0.5, dx: -12, dy: 0 } }, // Riga: to the left
+  { dot: 0.07, halo: 0.7, label: { x: 0, y: -0.5, dx: 12, dy: 0 } }, // Tallinn: to the right
+] as const;
+
+/** Capital: glass core, ground rings and an HTML label beside it; turns blue and sends out rings while the pulse is here. */
 function Capital({ name, country, hover, labels }: { name: CityName; country: number; hover: Hover; labels: LabelRefs }) {
   const pos = useMemo(() => cityPos(name), [name]);
+  const style = CAPITAL_STYLE[country]!;
   const glow = useGlowTexture();
   const rings = useRef<THREE.Group>(null);
   const core = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshPhysicalMaterial>>(null);
@@ -408,9 +421,9 @@ function Capital({ name, country, hover, labels }: { name: CityName; country: nu
   const litShown = useRef<boolean | null>(null);
   const v = useMemo(() => new THREE.Vector3(), []);
 
-  // one colour instance per capital, shared by its pillar and copied to its materials each frame
+  // one colour instance per capital, copied to its materials each frame
   const color = useMemo(() => BASE.clone(), []);
-  const pillarUniforms = useMemo(() => ({ uColor: { value: color }, uBoost: { value: 0 } }), [color]);
+  const boost = useRef(0);
 
   useFrame(({ clock, camera, size }, rawDelta) => {
     const t = clock.getElapsedTime();
@@ -426,15 +439,15 @@ function Capital({ name, country, hover, labels }: { name: CityName; country: nu
       r.material.opacity = (1 - phase) * 0.7;
     });
     const want = hot.current ? 1 : 0;
-    pillarUniforms.uBoost.value += (want - pillarUniforms.uBoost.value) * Math.min(1, rawDelta * 6);
+    boost.current += (want - boost.current) * Math.min(1, rawDelta * 6);
     if (core.current) {
-      core.current.scale.setScalar(1 + heat * 0.35 + pillarUniforms.uBoost.value * 0.25);
+      core.current.scale.setScalar(1 + heat * 0.3 + boost.current * 0.2);
       core.current.material.color.copy(color);
       core.current.material.emissive.copy(color);
     }
     if (halo.current) {
       halo.current.material.color.copy(color);
-      halo.current.scale.setScalar(0.8 + heat * 0.7);
+      halo.current.scale.setScalar(style.halo * (1 + heat * 0.6));
     }
     light.current?.color.copy(color);
 
@@ -444,8 +457,11 @@ function Capital({ name, country, hover, labels }: { name: CityName; country: nu
       anchor.current.getWorldPosition(v).project(camera);
       const x = (v.x * 0.5 + 0.5) * size.width;
       const y = (-v.y * 0.5 + 0.5) * size.height;
+      const { label } = style;
+      const left = clamp(x + label.x * el.offsetWidth + label.dx, 0, Math.max(0, size.width - el.offsetWidth));
+      const top = y + label.y * el.offsetHeight + label.dy * size.width;
       // whole-pixel offsets keep the pill text crisp (fractional transforms get resampled)
-      el.style.transform = `translate(${Math.round(x - el.offsetWidth / 2)}px, ${Math.round(y - el.offsetHeight / 2)}px)`;
+      el.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
       el.style.opacity = v.z < 1 ? "1" : "0";
       if (hot.current !== hotShown.current) {
         hotShown.current = hot.current;
@@ -477,7 +493,7 @@ function Capital({ name, country, hover, labels }: { name: CityName; country: nu
       </mesh>
 
       <mesh ref={core} position-y={0.08}>
-        <sphereGeometry args={[0.085, 32, 32]} />
+        <sphereGeometry args={[style.dot, 32, 32]} />
         <meshPhysicalMaterial
           color={MAP_COLOR}
           emissive={MAP_COLOR}
@@ -496,29 +512,6 @@ function Capital({ name, country, hover, labels }: { name: CityName; country: nu
       )}
       <pointLight ref={light} position-y={0.3} intensity={2.5} distance={2.2} color={MAP_COLOR} />
 
-      {/* light pillar */}
-      <mesh position-y={0.62} renderOrder={1}>
-        <cylinderGeometry args={[0.012, 0.045, 1.1, 16, 1, true]} />
-        <shaderMaterial
-          transparent
-          depthWrite={false}
-          side={THREE.DoubleSide}
-          uniforms={pillarUniforms}
-          vertexShader={/* glsl */ `
-            varying vec2 vUv;
-            void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
-          `}
-          fragmentShader={/* glsl */ `
-            uniform vec3 uColor; uniform float uBoost;
-            varying vec2 vUv;
-            void main() {
-              float a = pow(1.0 - vUv.y, 1.6) * (0.55 + uBoost * 0.45);
-              gl_FragColor = vec4(uColor + uBoost * 0.25, a);
-            }
-          `}
-        />
-      </mesh>
-
       {/* expanding ground rings */}
       <group ref={rings} rotation-x={-Math.PI / 2} position-y={0.005}>
         {[0, 1].map((i) => (
@@ -529,7 +522,7 @@ function Capital({ name, country, hover, labels }: { name: CityName; country: nu
         ))}
       </group>
 
-      <object3D ref={anchor} position-y={1.2} />
+      <object3D ref={anchor} position-y={0.08} />
     </group>
   );
 }
@@ -551,7 +544,7 @@ function Hub({ name }: { name: CityName }) {
   return (
     <group position={pos}>
       <mesh position-y={0.04}>
-        <sphereGeometry args={[0.045, 20, 20]} />
+        <sphereGeometry args={[0.034, 20, 20]} />
         <meshStandardMaterial color={MAP_COLOR} emissive={MAP_COLOR} emissiveIntensity={1.2} roughness={0.2} toneMapped={false} />
       </mesh>
       <mesh ref={ring} rotation-x={-Math.PI / 2} position-y={0.005}>
@@ -604,10 +597,9 @@ function Scene({ labels }: { labels: LabelRefs }) {
         <Plate />
         <Dots hover={hover} />
 
-        {/* the pulse tour: Vilnius -> Riga -> Tallinn -> Vilnius */}
-        <PulseArc leg={0} lift={0.42} />
-        <PulseArc leg={1} lift={0.42} />
-        <PulseArc leg={2} lift={0.5} />
+        {/* from the head office to Riga and Tallinn */}
+        <PulseArc to={1} lift={0.42} />
+        <PulseArc to={2} lift={0.5} />
 
         {/* hub feeders */}
         <HubLink from="Vilnius" to="Kaunas" country={0} lift={0.5} speed={0.4} hover={hover} />
@@ -647,7 +639,7 @@ export function Hero3D({ labels: names }: { labels: Record<"LT" | "LV" | "EE", s
           </Suspense>
         </Canvas>
       </div>
-      {/* country pills, pinned to the capitals by the scene; may overhang the square */}
+      {/* city labels, kept beside their capital by the scene */}
       <div className="pointer-events-none absolute inset-0">
         {BALTICS.map((b, i) => (
           <div
@@ -662,7 +654,6 @@ export function Hero3D({ labels: names }: { labels: Record<"LT" | "LV" | "EE", s
               style={{ "--map-color": MAP_COLOR, "--pulse-color": PULSE_COLOR } as React.CSSProperties}
             />
             {names[b.code as "LT" | "LV" | "EE"]}
-            <span className="text-[10px] font-bold tracking-widest text-primary">{b.code}</span>
           </div>
         ))}
       </div>

@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { GraduationCap, Handshake, Leaf, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { CookieConsent } from "@/components/site/CookieConsent";
 import { Reveal } from "@/components/site/Reveal";
@@ -89,13 +88,13 @@ function Hero() {
             {/* unboxed: a soft halo instead of a card, so the map floats on the page */}
             <div className="pointer-events-none absolute left-1/2 top-1/2 h-[85%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-3xl [background:radial-gradient(circle,color-mix(in_oklab,var(--teal)_30%,transparent),color-mix(in_oklab,var(--primary)_12%,transparent)_45%,transparent_72%)]" />
             <div role="img" aria-label={t.hero.mapAria} className="relative aspect-square w-full">
-              <Suspense fallback={<div className="aspect-square w-full" />}>{ready ? <Hero3D labels={t.countries} /> : <div className="aspect-square w-full" />}</Suspense>
+              <Suspense fallback={<div className="aspect-square w-full" />}>{ready ? <Hero3D labels={t.mapLabels} /> : <div className="aspect-square w-full" />}</Suspense>
             </div>
           </motion.div>
 
           {/* badges flow under the map on phones, float around it from sm up */}
-          <div className="mt-2 flex flex-wrap items-center gap-3 sm:contents">
-            <motion.div animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="relative rounded-2xl border bg-card/90 p-4 shadow-xl backdrop-blur-sm sm:absolute sm:-bottom-2 sm:-left-2 sm:p-5 2xl:-left-8">
+          <div className="mt-12 flex flex-wrap items-center gap-3 sm:contents">
+            <motion.div animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="relative rounded-2xl border bg-card/90 p-4 shadow-xl backdrop-blur-sm sm:absolute sm:-bottom-14 sm:-left-2 sm:p-5 lg:max-xl:-bottom-20 2xl:-left-8">
               <div className="font-display text-3xl font-bold text-gradient">{t.hero.years}</div>
               <p className="text-sm text-muted-foreground">{t.hero.yearsSub}</p>
             </motion.div>
@@ -181,96 +180,6 @@ const hideBrokenImage = (e: SyntheticEvent<HTMLImageElement>) => {
   e.currentTarget.style.display = "none";
 };
 
-const COMMITMENT_ICONS = [ShieldCheck, Users, GraduationCap, Handshake, Leaf, TrendingUp];
-/** On large screens the commitments are shown as stacks of two (six items make three stacks). */
-const COMMITMENT_STACK_SIZE = 2;
-
-/** Company policy: intro, six commitments as a card grid, then the closing paragraphs as the CEO's signed statement. */
-function Policy() {
-  const { t } = useLocale();
-  const p = t.policy;
-  return (
-    <section id="policy" className="relative scroll-mt-20 overflow-hidden bg-navy py-12 text-navy-foreground lg:py-14">
-      <div className="bg-gradient-brand pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full opacity-20 blur-3xl" />
-      <div className="bg-gradient-brand pointer-events-none absolute -right-48 bottom-0 h-[28rem] w-[28rem] rounded-full opacity-10 blur-3xl" />
-      <div className="relative mx-auto max-w-7xl px-6">
-        {/* intro */}
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-16">
-          <Reveal>
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.3em] text-teal">{p.eyebrow}</p>
-            <h2 className="font-display text-4xl font-bold md:text-5xl">{p.title}</h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="text-lg leading-relaxed text-navy-foreground/80">{p.intro}</p>
-            <p className="font-display mt-4 text-lg font-semibold text-teal">{p.commit}</p>
-          </Reveal>
-        </div>
-
-        {/* six commitments */}
-        {/* three short stacks that read top to bottom (01-02, 03-04, 05-06), so the whole section fits one desktop screen;
-            the two cards of a stack share its height, so stacks line up without a card stretching to the tallest text on the row */}
-        <div role="list" className="mt-8 grid gap-3 lg:grid-cols-3 lg:gap-4">
-          {Array.from({ length: Math.ceil(p.items.length / COMMITMENT_STACK_SIZE) }, (_, c) => p.items.slice(c * COMMITMENT_STACK_SIZE, (c + 1) * COMMITMENT_STACK_SIZE)).map((stack, c) => (
-            <div key={c} className="flex flex-col gap-3 lg:gap-4">
-              {stack.map((item, j) => {
-                const i = c * COMMITMENT_STACK_SIZE + j;
-                const Icon = COMMITMENT_ICONS[i] ?? ShieldCheck;
-                return (
-                  <Reveal key={i} delay={i * 0.05} className="flex flex-1">
-                    <motion.div role="listitem" whileHover={{ y: -4 }} className="group relative flex w-full gap-4 overflow-hidden rounded-2xl border border-navy-foreground/10 bg-navy-foreground/5 p-5 backdrop-blur transition hover:border-teal/50 hover:bg-navy-foreground/10 lg:flex-col xl:flex-row">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal/15 text-teal transition group-hover:bg-teal/25">
-                        <Icon className="h-5 w-5" aria-hidden />
-                      </span>
-                      <div className="min-w-0">
-                        <span className="font-display text-xs font-bold tracking-[0.25em] text-gradient" aria-hidden>
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <p className="mt-1.5 leading-relaxed text-navy-foreground/85 lg:text-[0.9375rem]">{item}</p>
-                      </div>
-                    </motion.div>
-                  </Reveal>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-
-        {/* the CEO's statement: the three closing paragraphs as his own signed words */}
-        <Reveal className="mt-4 lg:mt-5">
-          <figure className="relative overflow-hidden rounded-3xl border border-navy-foreground/10 bg-navy-foreground/5 backdrop-blur">
-            <div className="bg-gradient-brand pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full opacity-15 blur-3xl" />
-            <div className="relative grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:gap-10">
-              <blockquote className="relative">
-                <span aria-hidden className="font-display pointer-events-none absolute -left-2 -top-9 text-7xl leading-none text-teal/25 select-none sm:-left-4 sm:-top-11 sm:text-8xl">
-                  “
-                </span>
-                <div className="relative space-y-3 text-base leading-relaxed text-navy-foreground/85">
-                  {p.closing.map((text, i) => (
-                    <p key={i}>{text}</p>
-                  ))}
-                </div>
-              </blockquote>
-
-              <figcaption className="flex flex-col justify-end gap-5 border-t border-navy-foreground/10 pt-6 lg:w-60 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                <div>
-                  <p className="font-display text-2xl font-bold leading-tight text-navy-foreground">{p.ceo}</p>
-                  <span className="bg-gradient-brand mt-3 block h-0.5 w-16 rounded-full" aria-hidden />
-                  <p className="mt-3 text-sm font-bold uppercase tracking-[0.3em] text-teal">{p.ceoLabel}</p>
-                  <p className="mt-1 text-sm text-navy-foreground/60">UAB „Formedics“</p>
-                </div>
-                <a href="https://www.sgs.com/certifiedclients" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl border border-navy-foreground/10 bg-navy-foreground/5 p-3 transition hover:border-teal/50">
-                  <img src={`${W}/2018/01/SGS_logo_90_1.png`} alt="SGS" className="h-10 w-auto rounded-md bg-white p-1" loading="lazy" />
-                  <span className="text-xs font-semibold leading-snug text-navy-foreground/80">{p.certified}</span>
-                </a>
-              </figcaption>
-            </div>
-          </figure>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 function Products() {
   const { t, path } = useLocale();
   return (
@@ -295,7 +204,8 @@ function Products() {
               </motion.div>
             </Reveal>
           ))}
-          <Reveal delay={0.5} className="h-full">
+          {/* two columns wide, so the ten areas and this tile fill complete rows */}
+          <Reveal delay={0.5} className="col-span-2 h-full">
             <Link to={path("/products/")} className="bg-gradient-brand flex h-full min-h-48 items-center justify-center rounded-3xl p-8 font-display text-xl font-semibold text-primary-foreground transition hover:scale-[1.02]">
               {t.products.learnMore}
             </Link>
@@ -383,7 +293,6 @@ export function HomePage() {
       <SiteHeader />
       <Hero />
       <About />
-      <Policy />
       <Products />
       <Nhif />
       <SiteFooter />

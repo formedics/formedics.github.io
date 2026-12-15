@@ -1,15 +1,14 @@
-import { ltPlural } from "../plural";
 import type { Dict } from "./types";
 
 /** Lithuanian content, as on formedics.lt/lt. UI strings that do not exist on the original site are translated. */
 export const LT: Dict = {
   htmlLang: "lt",
-  nav: { home: "Pagrindinis", about: "Apie mus", policy: "Politika", products: "Produktai", social: "Socialinė atsakomybė", contacts: "Kontaktai" },
+  nav: { home: "Pagrindinis", about: "Apie mus", policy: "Politika", products: "Produktai", contacts: "Kontaktai" },
   menu: { open: "Atidaryti meniu", close: "Uždaryti meniu", language: "Kalba", switchTo: "English" },
   meta: {
     home: { title: "Formedics — Medicinos priemonės Baltijos šalims", description: "UAB „Formedics“ tiekia saugias, aukštos kokybės medicinos priemones Lietuvos, Latvijos ir Estijos gydymo įstaigoms." },
     products: { title: "Produktai — Formedics", description: "Partneriai gamintojai, kurių medicinos priemones „Formedics“ tiekia Baltijos šalyse, pagal produktų kategorijas." },
-    social: { title: "Socialinė atsakomybė — Formedics", description: "Kaip „Formedics“ komanda remia Lietuvos vaikų globos, jaunimo ugdymo ir labdaros iniciatyvas." },
+    policy: { title: "Įmonės politika — Formedics", description: "„Formedics“ įmonės politika: kokybės ir aplinkos apsaugos įsipareigojimai pagal ISO 9001 ir ISO 14001." },
     contacts: { title: "Kontaktai — Formedics", description: "„Formedics“ biurai Vilniuje, Rygoje ir Taline: adresai, telefonai ir el. paštas." },
   },
   hero: {
@@ -22,10 +21,10 @@ export const LT: Dict = {
     years: "25+ metų",
     yearsSub: "patikimas partneris Baltijos šalyse",
     iso: "ISO 9001 · 14001",
-    mapAria: "Animuotas 3D Lietuvos, Latvijos ir Estijos žemėlapis: švytinčios jungtys tarp Vilniaus, Rygos ir Talino, regioniniai centrai sujungti su sostinėmis",
+    mapAria: "Animuotas 3D Lietuvos, Latvijos ir Estijos žemėlapis: iš pagrindinio biuro Vilniuje linijos veda į Rygą ir Taliną",
     partners: "Mūsų partneriai",
   },
-  countries: { LT: "Lietuva", LV: "Latvija", EE: "Estija" },
+  mapLabels: { LT: "Vilnius (Lietuva) – pagrindinis biuras", LV: "Ryga (Latvija)", EE: "Talinas (Estija)" },
   about: {
     eyebrow: "Apie mus",
     title: "Mūsų požiūris į darbą",
@@ -74,7 +73,6 @@ export const LT: Dict = {
       "Tai pamatiniai principai, kuriais mes visuomet vadovaujamės pasirinkdami tiekti savo partnerių-gamintojų produktus. Ieškodami inovatyvių ir pažangių medicinos sprendimų gali suklysti ir gamintojai, tačiau, pagal mūsų įmonės vertybes, mums priimtina tik atsakinga, į paciento saugumą ir gydymo efektyvumą orientuota verslo filosofija.",
     pageIntro: "Apsiimame tiekti tik saugias, aukštos kokybės ir efektyvias medicinos priemones. Peržiūrėkite mūsų partnerius gamintojus pagal produktų kategorijas.",
     all: "Visi",
-    showing: (n, category) => `Rodoma: ${n} ${ltPlural(n, ["partneris", "partneriai", "partnerių"])}${category ? ` · ${category}` : ""}`,
     visit: "Apsilankyti svetainėje ↗",
     contact: "Susisiekite su mumis",
     categories: {
@@ -130,77 +128,10 @@ export const LT: Dict = {
     mapConsent: "Žemėlapį teikia „Google Maps“. Jis įkeliamas tik gavus jūsų sutikimą dėl funkcinių slapukų.",
     loadMap: "Įkelti žemėlapį",
   },
-  social: {
-    intro: [
-      "Negalime būti susitelkę tik į savo ar savo aplinkos sėkmę. Dėl įvairių priežasčių pasaulyje yra daug opių problemų, neretai sukeliančių neapykantos, nepasitenkinimo ir netgi smurto protrūkių. Dažnai viso to užuomazgos kyla iš vaikystės ir paauglystės aplinkos ir potyrių: jie suformuoja mūsų požiūrį į pasaulį, kuriuo ir vadovaujamės visą likusį gyvenimą.",
-      "Visa mūsų įmonės komanda jaučia atsakomybę ir būtinybę prisidėti prie Lietuvos vaikų globos bei jaunimo ugdymo įstaigų veiklos. Pagal savo išgales stengiamės paremti tokią veiklą ne tik finansiškai – manome, kad turime ir daugiau kuo pasidalyti su šiais vaikais ir jaunuoliais. Savo dalyvavimu norime suteikti jiems tikėjimo gėriu ir jų pačių galimybėmis užaugti stipriais ir dorais žmonėmis…",
-    ],
-    photoAlt: (title, n) => `${title} – nuotrauka ${n}`,
-    entries: [
-      {
-        id: "rotary-2021",
-        title: "Padėka nuo Vilniaus Šv. Kristoforo Rotary klubo",
-        date: "2021 m. kovas",
-        paragraphs: [
-          "Nuoširdžiai dėkojame Vytautui Pranuliui ir UAB Formedics už reikšmingą finansinę paramą prisidedant prie mūsų vykdomo profesinės savimonės ugdymo projekto „NUO PAŠALPOS PRIE PROFESIJOS“.",
-          "Šio projekto tikslas yra padėti vaikų globos namų auklėtiniams suvokti amato, darbo, profesijos svarbą gyvenime. Tik turėdamas amatą, įgytą profesiją ir užsitikrindamas pajamas kasdieninio darbo pastangomis žmogus tampa nepriklausomu ir gali savarankiškai gyventi bei priimti sprendimus.",
-          "Projektas vykdomas organizuojant tęstinius mokymus su profesionaliais karjeros specialistais, kurie lydi, moko ir konsultuoja globos namų auklėtinius asmeniniame karjeros planavimo kelyje. Jaunuoliams taip pat organizuojami vizitai į įmones, siekiant parodyti realią darbo aplinką ir skirtingus amatus bei profesijas.",
-          "Nuoširdus ačiū nuo Vilniaus Šv. Kristoforo Rotary klubo bei Antazavės vaikų namų auklėtinių.",
-        ],
-      },
-      {
-        id: "christmas-games-2019",
-        title: "Rūpinamės, kad Lietuvoje užaugtų sportiškas jaunimas",
-        date: "2019 m. gruodis",
-        paragraphs: [
-          "Džiugu, jog Formedics galėjo prisidėti prie socialiai atsakingo renginio „Kalėdų žaidynės“.",
-          "Renginys jau tapo visų laukiama tradicija, kuri ne tik ugdo vaikų suvokimą apie sportą, kaip puikią laisvalaikio praleidimo formą, skatina ruoštis ir gerinti rezultatus visus metus, bet kartu ir ugdo komandinę dvasią, tarpusavio pasitikėjimą bei suteikia daugybę gerų emocijų prieš didžiąsias metų šventes.",
-        ],
-      },
-      {
-        id: "maltese-soup-2018",
-        title: "Labdaros akcija, skirta padėti vienišiems ir pamirštiems žmonėms",
-        date: "2018 m. gruodis",
-        paragraphs: [
-          "Formedics tęsia savo socialiai atsakingos įmonės veiklas. 2018 m. gruodžio mėn. 14 d. dalis Formedics komandos narių, kartu su didžiausiomis Lietuvos įmonėmis dalyvavo akcijoje „Maltiečių sriuba“.",
-          "Formedics komanda pilstė sriubą praeiviams Vinco Kudirkos aikštėje, Vilniuje bei praeivius skatino paaukoti pinigų už lėkštę sriubos. Akcijos tikslas – už surinktus pinigus padėti vienišiems ir seniems žmonėms išgyventi visus metus, juos pamaitinti, nupirkti būtiniausių priemonių.",
-        ],
-      },
-      {
-        id: "leader-club-2017",
-        title: "Formedics įmonė tęsia savo socialiai atsakingą veiklą",
-        date: "2017 m. spalis",
-        paragraphs: [
-          "2017 m. spalio mėn. 8 d. įvyko Formedics įmonės vadovo susitikimas su Vilniaus Simono Daukanto progimnazijos Lyderių klubo nariais.",
-          "Tai iniciatyvių ir žingeidžių mokinių grupė ir puiki iniciatyva. Susitikimo metu investuotojas ir Formedics įmonės vadovas Vytautas Pranulis pasidalino su Lyderių klubo nariais savo patirtimi, įžvalgomis ir patarimais kaip savyje skatinti kūrybiškumą, verslumą ir gebėjimus pasiekti savo tikslų. Mūsų visų atsakingas indėlis į šiuolaikinio jaunimo ugdymą užtikrins tvaresnę Lietuvos ateitį.",
-        ],
-      },
-      {
-        id: "happy-children-2016",
-        title: "Projektas „Laimingi vaikai = vaikai tarp mūsų“",
-        date: "2016 m. rugpjūtis",
-        paragraphs: [
-          "Palaikome brolių tapytojų Algirdo ir Remigijaus Gataveckų socialinę mintį – beglobiams vaikams nereikia pliušinės meilės, jiems reikia šeimos ir mylinčių žmonių.",
-          "Tad savo tiesioginiu darbu ir resursais prisidėjome ir padėjome įgyvendinti šią idėją skleidžiančio meno kūrinio atsiradimą ant vieno iš Vilniaus daugiabučių sienos. Įkvėpti kilnaus tikslo ir sėkmingo idėjos realizavimo tęsime tokių iniciatyvų įgyvendinimą ir skatinimą.",
-          "Tikimės tai įkvėps geriems darbams ir jus.",
-        ],
-      },
-      {
-        id: "scholarship-2015",
-        title: "Parama socialiai remtinų jaunuolių stipendijų fondui",
-        date: "2015 m. gruodis",
-        paragraphs: [
-          "Mums svarbu, kad jauni gabūs žmonės galėtų įgyti tinkamą išsilavinimą ir kurti savo ateitį, todėl skyrėme paramą jaunuolių iš nepasiturinčių šeimų studijoms ISM universitete. Viena iš socialinių stipendijų laimėtojų padėkojo šiais žodžiais: „Jūs suteikėte man galimybę tapti ISM bendruomenės dalimi. Dėl tokių žmonių kaip Jūs pildosi tokių žmonių kaip aš svajonės.“",
-          "Ši padėka mūsų įmonę dar labiau motyvavo augti ir vystytis, kad galėtume toliau padėti tiems, kuriems tai ypač reikalinga.",
-        ],
-      },
-    ],
-  },
   footer: {
     tagline: "Dirbame Jūsų sėkmei. Medicinos priemonės Lietuvos, Latvijos ir Estijos gydymo įstaigoms.",
     certified: "SGS sertifikuotas klientas",
     rights: "Visos teisės saugomos",
-    terms: "Naudojimo sąlygos",
     cookieSettings: "Slapukų nustatymai",
     navAria: "Puslapio apačia",
   },
