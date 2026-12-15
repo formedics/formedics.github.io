@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { lazy, Suspense, useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { Fragment, lazy, Suspense, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { CookieConsent } from "@/components/site/CookieConsent";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -49,7 +49,7 @@ function Hero() {
     <section id="top" ref={ref} className="relative flex overflow-hidden bg-background pt-28 pb-16 sm:pt-32 sm:pb-20 lg:min-h-svh lg:flex-col lg:pt-28 lg:pb-16 lg:[@media(min-height:860px)]:pb-10">
       <div className="pointer-events-none absolute inset-0 [background-image:radial-gradient(color-mix(in_oklab,var(--primary)_14%,transparent)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div className="bg-gradient-brand pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full opacity-15 blur-3xl" />
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-6 sm:gap-14 lg:my-auto lg:grid-cols-[1.1fr_1fr] 2xl:max-w-[88rem]">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-6 sm:gap-14 lg:my-auto lg:grid-cols-[1.1fr_1fr] 2xl:max-w-[88rem]">
         <div className="min-w-0">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border bg-card px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-primary sm:text-xs sm:tracking-[0.2em]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-teal" /> {t.hero.eyebrow}
@@ -94,7 +94,7 @@ function Hero() {
 
           {/* badges flow under the map on phones, float around it from sm up */}
           <div className="mt-12 flex flex-wrap items-center gap-3 sm:contents">
-            <motion.div animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="relative rounded-2xl border bg-card/90 p-4 shadow-xl backdrop-blur-sm sm:absolute sm:-bottom-14 sm:-left-2 sm:p-5 lg:max-xl:-bottom-20 2xl:-left-8">
+            <motion.div animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="relative rounded-2xl border bg-card/90 p-4 shadow-xl backdrop-blur-sm sm:absolute sm:-bottom-14 sm:-left-2 sm:p-5 lg:max-xl:-bottom-22 xl:-bottom-18 lg:[@media(max-height:740px)]:-bottom-16 lg:[@media(max-height:740px)]:p-3 2xl:-left-8">
               <div className="font-display text-3xl font-bold text-gradient">{t.hero.years}</div>
               <p className="text-sm text-muted-foreground">{t.hero.yearsSub}</p>
             </motion.div>
@@ -180,6 +180,23 @@ const hideBrokenImage = (e: SyntheticEvent<HTMLImageElement>) => {
   e.currentTarget.style.display = "none";
 };
 
+/** Where the longest words of the category names may be split, by a soft hyphen. */
+const withSoftHyphens = (word: string) => word.replace(/(neuro)(?=radiolog|chirurg)|(otorino)(?=laringolog)|(pulmono)(?=log)/gi, "$&\u00AD");
+
+/** Category name for a narrow tile: a word moves to the next line whole and is hyphenated only if it is wider than the tile. */
+function TileName({ name }: { name: string }) {
+  return (
+    <span className="font-display text-sm font-semibold [overflow-wrap:anywhere] sm:text-base">
+      {name.split(" ").map((word, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span className="inline-block max-w-full">{withSoftHyphens(word)}</span>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
 function Products() {
   const { t, path } = useLocale();
   return (
@@ -195,11 +212,11 @@ function Products() {
           {PRODUCT_AREAS.map((area, i) => (
             <Reveal key={area.category} delay={i * 0.07} className="h-full">
               <motion.div whileHover={{ y: -8, rotate: -1 }} className="h-full">
-                <Link to={path("/products/")} search={{ category: area.category }} className="group flex h-full flex-col items-center justify-center gap-4 rounded-3xl border bg-card p-5 text-center transition-shadow hover:shadow-glow sm:gap-6 sm:p-8">
+                <Link to={path("/products/")} search={{ category: area.category }} className="group flex h-full flex-col items-center justify-center gap-4 rounded-3xl border bg-card px-2 py-5 text-center transition-shadow hover:shadow-glow sm:gap-6 sm:p-8">
                   <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-muted transition-transform duration-500 group-hover:scale-110 sm:h-24 sm:w-24">
                     <img src={img(area.icon)} alt="" loading="lazy" className="max-h-16 max-w-16" />
                   </div>
-                  <span className="font-display text-sm font-semibold [overflow-wrap:anywhere] sm:text-base">{t.products.categories[area.category]}</span>
+                  <TileName name={t.products.categories[area.category]} />
                 </Link>
               </motion.div>
             </Reveal>

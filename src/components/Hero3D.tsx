@@ -401,7 +401,7 @@ function PulseArc({ to, lift }: { to: 1 | 2; lift: number }) {
 
 /** Dot radius, halo size, and where the label sits relative to the dot (in label widths/heights, plus a gap: dx in px, dy as a share of the map, which the dot grows with), per capital. */
 const CAPITAL_STYLE = [
-  { dot: 0.14, halo: 1.3, label: { x: -0.15, y: 0, dx: 0, dy: 0.046 } }, // Vilnius: below, clear of the "25+" badge on the left
+  { dot: 0.14, halo: 1.3, label: { x: -0.07, y: 0, dx: 0, dy: 0.046 } }, // Vilnius: below, clear of the "25+" badge on the left
   { dot: 0.07, halo: 0.7, label: { x: -1, y: -0.5, dx: -12, dy: 0 } }, // Riga: to the left
   { dot: 0.07, halo: 0.7, label: { x: 0, y: -0.5, dx: 12, dy: 0 } }, // Tallinn: to the right
 ] as const;
