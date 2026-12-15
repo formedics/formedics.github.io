@@ -9,7 +9,7 @@ import tsConfigPaths from "vite-tsconfig-paths";
  * prerendered at build time into `dist/client`, which GitHub Pages serves as-is.
  * `VITE_SITE_ORIGIN` sets the canonical/hreflang origin and the sitemap host.
  */
-const PAGES = ["/", "/products/", "/eu-projects/", "/social-responsibility/", "/contacts/"];
+const PAGES = ["/", "/products/", "/social-responsibility/", "/contacts/"];
 
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, process.cwd(), "VITE_"), ...process.env };

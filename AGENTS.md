@@ -8,8 +8,9 @@
   There is no server at runtime, so nothing may depend on server functions,
   request headers or per-request rendering.
 - Install with `npm ci` (same as CI; `.npmrc` sets legacy-peer-deps).
-- Site text mirrors formedics.lt (EN) and formedics.lt/lt (LT); do not reword
-  it beyond fixing real mistakes. Content lives in `src/lib/content/`.
+- Site text started as a mirror of the old formedics.lt; where the client has since sent new
+  wording (December 2026: hero, About, vision, mission), the text here is the newer one.
+  Do not reword anything beyond fixing real mistakes. Content lives in `src/lib/content/`.
 - `package-lock.json` must keep the native packages for every platform (linux, win32,
   darwin entries). `npm install` on a machine with `node_modules` present can drop the
   other platforms; if the lock diff removes them, regenerate it from a clean directory

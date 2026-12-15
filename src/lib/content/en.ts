@@ -3,12 +3,11 @@ import type { Dict } from "./types";
 /** English content, as on formedics.lt (only clear grammatical slips fixed). */
 export const EN: Dict = {
   htmlLang: "en",
-  nav: { home: "Homepage", about: "About", policy: "Policy", products: "Products", eu: "EU Projects", social: "Social Responsibility", contacts: "Contacts" },
+  nav: { home: "Homepage", about: "About", policy: "Policy", products: "Products", social: "Social Responsibility", contacts: "Contacts" },
   menu: { open: "Open menu", close: "Close menu", language: "Language", switchTo: "Lietuvių kalba" },
   meta: {
     home: { title: "Formedics — Medical devices for the Baltics", description: "Formedics, UAB supplies safe, high-quality medical devices to healthcare institutions in Lithuania, Latvia and Estonia." },
     products: { title: "Products — Formedics", description: "Partner manufacturers whose medical devices Formedics supplies across the Baltic countries, by product category." },
-    eu: { title: "EU Projects — Formedics", description: "Development of a prototype of medical neuro-wire for mechanical thrombectomy in the case of ischemic stroke." },
     social: { title: "Social Responsibility — Formedics", description: "How the Formedics team supports child care, youth education and charity initiatives in Lithuania." },
     contacts: { title: "Contacts — Formedics", description: "Formedics offices in Vilnius, Rīga and Tallinn: addresses, phone numbers and e-mail." },
   },
@@ -16,10 +15,10 @@ export const EN: Dict = {
     eyebrow: "Medical devices · LT · LV · EE",
     words: ["Dedication", "towards", "your", "success!"],
     highlightFrom: 2,
-    subtitle: "More than 20 years supplying safe, high-quality, and effective medical products to the biggest health care institutions of the Baltic countries.",
+    subtitle: "More than 25 years supplying safe, high-quality, and effective medical products to the biggest health care institutions of the Baltic countries.",
     ctaProducts: "Our products",
     ctaAbout: "About us",
-    years: "20+ years",
+    years: "25+ years",
     yearsSub: "trusted Baltic partner",
     iso: "ISO 9001 · 14001",
     mapAria: "Animated 3D map of Lithuania, Latvia and Estonia: glowing links carry light between Vilnius, Riga and Tallinn, and regional hubs connect to each capital",
@@ -33,13 +32,13 @@ export const EN: Dict = {
     yearsLabel: "years of cooperation",
     countriesLabel: "Baltic countries",
     paragraphs: [
-      "It has been more than 20 years since we started working with you, the medical professionals of the Baltic countries. This impressive period of successful cooperation gives us even more confidence and inspiration to continue and to constantly improve our operations.",
+      "For more than 25 years we have been working with you, the medical professionals of the Baltic countries, and with manufacturers from around the world. This solid period of successful cooperation gives us confidence and inspiration to continue and constantly improve our operations.",
       "Our philosophy – which is oriented towards services to treatment facilities and physicians and towards patient health promotion – has allowed us to earn the trust of the professionals of the biggest Baltic health care institutions and of our foreign partners. This helps us constantly improve the quality of our work and set ever-higher standards for ourselves and for our partners.",
     ],
     cards: [
-      ["For our partners", "We think big and create long-term value through quality, education, responsibility, trust, and advanced process control."],
-      ["Our vision", "To become a long-term professional partner for health care institutions and physicians by focusing on high-quality services that make our name synonymous not only with the provision of outstanding medical products but also with a reliable partnership and an interest in advanced treatment techniques."],
-      ["Our mission", "To effectively present and deliver reliable and modern treatment methodologies and tools that enable physicians to achieve the best health outcomes for their patients with optimal efforts and costs."],
+      ["For our partners", "We think broadly and create long-term value guided by these principles: integrity, expertise, a results-driven approach and trust."],
+      ["Our vision", "To be a trusted partner to healthcare institutions and physicians, known for high-quality service and the introduction of advanced treatment solutions."],
+      ["Our mission", "To effectively deliver reliable and modern treatment methods and tools that help physicians achieve the best treatment results for their patients with optimal effort and cost."],
     ],
   },
   policy: {
@@ -129,34 +128,6 @@ export const EN: Dict = {
     mapTitle: "Map: Formedics head office, Senosios Pilaitės kelias 1, Vilnius",
     mapConsent: "The map is provided by Google Maps and loads only with your consent to functional cookies.",
     loadMap: "Load map",
-  },
-  eu: {
-    eyebrow: "EU Projects",
-    funded: "A project funded by the European Regional Development Fund.",
-    logoAlt: "Funded by the European Union – European Regional Development Fund",
-    title: "Development of a prototype of medical neuro-wire for mechanical thrombectomy in the case of ischemic stroke",
-    intro: [
-      "The project applicant is UAB “Formedics”, a company that has been operating successfully for more than 20 years, whose main field of activity is wholesale of medical devices. The long-term goal of the company is to remain a reliable partner in the field of medical equipment trade, to provide quality and the latest equipment and devices for medical institutions.",
-      "The company has now started implementing the project funded by the European Regional Development Fund to develop a prototype and a test batch of medical neuro-wire, which is expected to be successfully commercialized later.",
-      "The main goal of the project is to investigate and develop an innovative device to improve the functional outcome of ischemic stroke treatment.",
-    ],
-    goalsTitle: "Project goals",
-    goals: [
-      "To acquire and accumulate knowledge about the latest research results and achievements, and to develop concepts for the application of knowledge for the development of medical neuro-wire for mechanical thrombectomy in the case of ischemic stroke.",
-      "Based on the latest research results and using modern technologies, to develop an efficient and relatively low-cost new medical device – a neuro-wire for mechanical thrombectomy during an ischemic stroke.",
-      "To create a prototype of an innovative medical neuro-wire, confirming the possibilities of successful use and efficiency.",
-      "To produce a test batch of the product in order to accelerate the commercialization of the product.",
-    ],
-    outcome:
-      "The project is expected to successfully develop a product that will allow mechanical thrombectomy to be performed more quickly in the event of an ischemic stroke, providing better outcomes for the surgery. A lower price than the closest analogues currently on the market will ensure that the device becomes available to medical institutions that currently cannot afford these devices due to the high cost and do not provide the best possible treatment conditions for patients.",
-    factsTitle: "Project facts",
-    facts: [
-      ["Project code", "01.2.1-LVPA-K-856-01-0034"],
-      ["Total amount of eligible costs for funding the project", "EUR 116 838"],
-      ["Amount financed by the European Regional Development Fund", "EUR 71 526.85"],
-      ["Start of project activities", "March 2020"],
-      ["End of the project", "July 2022"],
-    ],
   },
   social: {
     intro: [

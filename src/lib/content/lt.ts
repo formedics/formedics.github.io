@@ -4,23 +4,22 @@ import type { Dict } from "./types";
 /** Lithuanian content, as on formedics.lt/lt. UI strings that do not exist on the original site are translated. */
 export const LT: Dict = {
   htmlLang: "lt",
-  nav: { home: "Pagrindinis", about: "Apie mus", policy: "Politika", products: "Produktai", eu: "ES projektai", social: "Socialinė atsakomybė", contacts: "Kontaktai" },
+  nav: { home: "Pagrindinis", about: "Apie mus", policy: "Politika", products: "Produktai", social: "Socialinė atsakomybė", contacts: "Kontaktai" },
   menu: { open: "Atidaryti meniu", close: "Uždaryti meniu", language: "Kalba", switchTo: "English" },
   meta: {
     home: { title: "Formedics — Medicinos priemonės Baltijos šalims", description: "UAB „Formedics“ tiekia saugias, aukštos kokybės medicinos priemones Lietuvos, Latvijos ir Estijos gydymo įstaigoms." },
     products: { title: "Produktai — Formedics", description: "Partneriai gamintojai, kurių medicinos priemones „Formedics“ tiekia Baltijos šalyse, pagal produktų kategorijas." },
-    eu: { title: "ES projektai — Formedics", description: "Medicininės neuro-vielos, skirtos mechaninei trombektomijai išeminio insulto atveju, prototipo kūrimas." },
     social: { title: "Socialinė atsakomybė — Formedics", description: "Kaip „Formedics“ komanda remia Lietuvos vaikų globos, jaunimo ugdymo ir labdaros iniciatyvas." },
     contacts: { title: "Kontaktai — Formedics", description: "„Formedics“ biurai Vilniuje, Rygoje ir Taline: adresai, telefonai ir el. paštas." },
   },
   hero: {
     eyebrow: "Medicinos priemonės · LT · LV · EE",
-    words: ["Dedication", "towards", "your", "success!"],
-    highlightFrom: 2,
-    subtitle: "Jau daugiau kaip 20 metų tiekiame saugias, aukštos kokybės ir efektyvias medicinos priemones didžiausioms Baltijos šalių gydymo įstaigoms.",
+    words: ["Dirbame", "Jūsų", "sėkmei"],
+    highlightFrom: 1,
+    subtitle: "Jau daugiau kaip 25 metus tiekiame saugias, aukštos kokybės ir efektyvias medicinos priemones didžiausioms Baltijos šalių gydymo įstaigoms.",
     ctaProducts: "Mūsų produktai",
     ctaAbout: "Apie mus",
-    years: "20+ metų",
+    years: "25+ metų",
     yearsSub: "patikimas partneris Baltijos šalyse",
     iso: "ISO 9001 · 14001",
     mapAria: "Animuotas 3D Lietuvos, Latvijos ir Estijos žemėlapis: švytinčios jungtys tarp Vilniaus, Rygos ir Talino, regioniniai centrai sujungti su sostinėmis",
@@ -34,13 +33,13 @@ export const LT: Dict = {
     yearsLabel: "bendradarbiavimo metų",
     countriesLabel: "Baltijos šalys",
     paragraphs: [
-      "Jau daugiau kaip 20 metų dirbame kartu su jumis, Baltijos šalių medicinos specialistais. Šis solidus sėkmingo bendradarbiavimo laikotarpis suteikia mums dar daugiau pasitikėjimo bei įkvėpimo tęsti ir nuolat tobulinti savo veiklą.",
-      "Į gydymo įstaigų ir gydytojų aptarnavimą bei jų pacientų sveikatinimą orientuota įmonės filosofija leido užsitarnauti stambiausių Baltijos šalių gydymo įstaigų specialistų bei užsienio partnerių pasitikėjimą. Tai mums padeda nuolat gerinti darbo kokybę keliant vis didesnių reikalavimų ir sau, ir partneriams.",
+      "Jau daugiau kaip 25 metus dirbame kartu su jumis, Baltijos šalių medicinos specialistais ir pasaulio gamintojais. Šis solidus sėkmingo bendradarbiavimo laikotarpis suteikia mums pasitikėjimo bei įkvėpimo tęsti ir nuolat tobulinti savo veiklą.",
+      "Į gydymo įstaigų ir gydytojų aptarnavimą bei jų pacientų sveikatinimą orientuota įmonės filosofija leido užsitarnauti stambiausių Baltijos šalių gydymo įstaigų specialistų bei užsienio partnerių pasitikėjimą. Tai mums padeda nuolat gerinti darbo kokybę keliant vis didesnių reikalavimų sau bei partneriams.",
     ],
     cards: [
-      ["Mūsų partneriams", "Mes mąstome plačiai, mes kuriame ilgalaikę vertę per kokybę, edukaciją, atsakomybę ir pasitikėjimą bei pažangų procesų valdymą."],
-      ["Mūsų vizija", "Tapti ilgalaikiu profesionaliu, į aukštą aptarnavimo kokybę orientuotu gydymo įstaigų bei gydytojų partneriu, kuris asocijuojasi ne tik su kokybiškų medicinos priemonių tiekimu, bet ir su patikima partneryste gilinantis į pažangias gydymo metodikas."],
-      ["Mūsų misija", "Efektyviai pristatyti bei perteikti patikimas ir šiuolaikiškas gydymo metodikas ir priemones, kurios įgalintų gydytojus optimaliomis pastangomis ir sąnaudomis pasiekti geriausių sveikatinimo rezultatų savo pacientams."],
+      ["Mūsų partneriams", "Mąstome plačiai ir kuriame ilgalaikę vertę remdamiesi šiais principais: atsakomybe, profesionalumu, orientacija į rezultatą ir pasitikėjimu."],
+      ["Mūsų vizija", "Būti patikimu gydymo įstaigų ir gydytojų partneriu, kuris garsėja aukšta aptarnavimo kokybe bei pažangių gydymo sprendimų diegimu."],
+      ["Mūsų misija", "Efektyviai pristatyti patikimus ir šiuolaikiškus gydymo metodus bei priemones, kurie padėda gydytojams siekti geriausių gydymo rezultatų savo pacientams su optimaliomis pastangomis ir sąnaudomis."],
     ],
   },
   policy: {
@@ -131,34 +130,6 @@ export const LT: Dict = {
     mapConsent: "Žemėlapį teikia „Google Maps“. Jis įkeliamas tik gavus jūsų sutikimą dėl funkcinių slapukų.",
     loadMap: "Įkelti žemėlapį",
   },
-  eu: {
-    eyebrow: "ES projektai",
-    funded: "Europos regioninės plėtros fondo lėšomis finansuojamas projektas.",
-    logoAlt: "Finansuoja Europos Sąjunga – Europos regioninės plėtros fondas",
-    title: "Medicininės neuro-vielos, skirtos mechaninei trombektomijai išeminio insulto atveju, prototipo kūrimas",
-    intro: [
-      "Projekto pareiškėjas – UAB „Formedics“, daugiau nei 20 metų sėkmingai veikianti įmonė, kurios pagrindinė veiklos sritis – didmeninė prekyba medicinos priemonėmis. Ilgametis įmonės tikslas – išlikti patikima partnere medicinos įrenginių prekybos srityje, užtikrinti kokybiškus ir naujausius įrenginius ir prietaisus medicinos įstaigoms.",
-      "Šiuo metu įmonė pradėjo įgyvendinti Europos Regioninės plėtros fondo lėšomis finansuojamą projektą, kurio metu planuojamas sukurti medicininės neuro vielos prototipas ir bandomoji partija, kuriuos vėliau tikimasi sėkmingai komercializuoti.",
-      "Projekto pagrindinis tikslas – ištirti ir sukurti inovatyvų prietaisą, padėsiantį pagerinti išeminio insulto gydymo funkcines išeitis.",
-    ],
-    goalsTitle: "Projekto tikslai",
-    goals: [
-      "Įgyti ir sukaupti žinias apie naujausius tyrimų rezultatus bei pasiekimus, ir suformuoti žinių taikymo koncepcijas medicininės neuro vielos, skirtos mechaninei trombektomijai išeminio insulto atveju, sukūrimui.",
-      "Remiantis naujausiais tyrimų rezultatais ir panaudojant šiuolaikines technologijas, sukurti efektyvų ir santykinai mažų kaštų reikalaujantį naują medicininį prietaisą – neuro vielą, skirtą mechaninei trombektomijai išeminio insulto metu.",
-      "Sukurti inovatyvios medicininės neuro vielos prototipą, patvirtinantį sėkmingo panaudojimo galimybes ir efektyvumą.",
-      "Pagaminti bandomąją produkto partiją siekiant greitesnio produkto komercializavimo.",
-    ],
-    outcome:
-      "Tikimasi, kad projekto metu bus sėkmingai sukurtas produktas, kuris leis mechaninę trombektomiją išeminio insulto atveju atlikti greičiau, užtikrinant geresnes operacijos išeitis. O žemesnė, nei šiuo metu rinkoje esančių artimiausių analogų, kaina užtikrins, kad prietaisas taptų prieinamas gydymo įstaigoms, kurios šiuo metu dėl aukštos kainos neįperka šių prietaisų ir neužtikrina geriausių galimų pacientų gydymo sąlygų.",
-    factsTitle: "Projekto faktai",
-    facts: [
-      ["Projekto kodas", "01.2.1-LVPA-K-856-01-0034"],
-      ["Bendra projekto tinkamų finansuoti išlaidų suma", "116 838 Eur"],
-      ["Europos regioninės plėtros fondo finansuojama suma", "71 526,85 Eur"],
-      ["Projekto veiklų pradžia", "2020 m. kovo mėn."],
-      ["Projekto pabaiga", "2022 m. liepos mėn."],
-    ],
-  },
   social: {
     intro: [
       "Negalime būti susitelkę tik į savo ar savo aplinkos sėkmę. Dėl įvairių priežasčių pasaulyje yra daug opių problemų, neretai sukeliančių neapykantos, nepasitenkinimo ir netgi smurto protrūkių. Dažnai viso to užuomazgos kyla iš vaikystės ir paauglystės aplinkos ir potyrių: jie suformuoja mūsų požiūrį į pasaulį, kuriuo ir vadovaujamės visą likusį gyvenimą.",
@@ -226,7 +197,7 @@ export const LT: Dict = {
     ],
   },
   footer: {
-    tagline: "Dedication towards your success! Medicinos priemonės Lietuvos, Latvijos ir Estijos gydymo įstaigoms.",
+    tagline: "Dirbame Jūsų sėkmei. Medicinos priemonės Lietuvos, Latvijos ir Estijos gydymo įstaigoms.",
     certified: "SGS sertifikuotas klientas",
     rights: "Visos teisės saugomos",
     terms: "Naudojimo sąlygos",

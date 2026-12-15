@@ -7,9 +7,9 @@ export type SocialEntryText = { id: string; title: string; date: string; paragra
 /** Every user-facing string on the site, per language. Data (logos, addresses, numbers) lives in src/lib/site.ts. */
 export type Dict = {
   htmlLang: string;
-  nav: { home: string; about: string; policy: string; products: string; eu: string; social: string; contacts: string };
+  nav: { home: string; about: string; policy: string; products: string; social: string; contacts: string };
   menu: { open: string; close: string; language: string; switchTo: string };
-  meta: { home: Meta; products: Meta; eu: Meta; social: Meta; contacts: Meta };
+  meta: { home: Meta; products: Meta; social: Meta; contacts: Meta };
   hero: {
     eyebrow: string;
     /** headline words; words from `highlightFrom` on are rendered in the brand gradient */
@@ -83,18 +83,6 @@ export type Dict = {
   };
   offices: { LT: string; LV: string; EE: string; companyCode: string; vat: string; phone: string; fax: string; email: string; lvNote: string };
   contacts: { intro: string; headOffice: string; openMaps: string; mapTitle: string; mapConsent: string; loadMap: string };
-  eu: {
-    eyebrow: string;
-    funded: string;
-    logoAlt: string;
-    title: string;
-    intro: string[];
-    goalsTitle: string;
-    goals: string[];
-    outcome: string;
-    factsTitle: string;
-    facts: [string, string][];
-  };
   social: { intro: string[]; photoAlt: (title: string, n: number) => string; entries: SocialEntryText[] };
   footer: { tagline: string; certified: string; rights: string; terms: string; cookieSettings: string; navAria: string };
   cookies: {

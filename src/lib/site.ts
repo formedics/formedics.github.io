@@ -123,8 +123,6 @@ export const PARTNERS: Partner[] = [
   { name: "Zephyr Surgical Implants", url: "http://www.zsimplants.ch/en/", logo: "2016/04/ZSI-logo-1.png", categories: ["Urology"] },
 ];
 
-export const EU_LOGO = "2020/08/es-300x144.png";
-
 export const NHIF_PDFS = {
   catalogue: "2023/03/1.-Kalbos-prietaiso-katalogas.-SERVOX-digital-XL-EN-LT.pdf",
   instruction: "2023/03/2.-Kalbos-prietaiso-instrukcija.-SERVOX-digital-XL-EN-LT.pdf",

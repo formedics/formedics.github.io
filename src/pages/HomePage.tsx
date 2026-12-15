@@ -95,11 +95,11 @@ function Hero() {
 
           {/* badges flow under the map on phones, float around it from sm up */}
           <div className="mt-2 flex flex-wrap items-center gap-3 sm:contents">
-            <motion.div animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="relative rounded-2xl border bg-card/90 p-4 shadow-xl backdrop-blur-sm sm:absolute sm:-bottom-2 sm:-right-2 sm:p-5 2xl:-right-8">
+            <motion.div animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 4 }} className="relative rounded-2xl border bg-card/90 p-4 shadow-xl backdrop-blur-sm sm:absolute sm:-bottom-2 sm:-left-2 sm:p-5 2xl:-left-8">
               <div className="font-display text-3xl font-bold text-gradient">{t.hero.years}</div>
               <p className="text-sm text-muted-foreground">{t.hero.yearsSub}</p>
             </motion.div>
-            <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 5 }} className="relative rounded-2xl border bg-card/90 px-4 py-2.5 shadow-xl backdrop-blur-sm sm:absolute sm:-top-6 sm:left-2 sm:px-5 sm:py-3">
+            <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 5 }} className="relative rounded-2xl border bg-card/90 px-4 py-2.5 shadow-xl backdrop-blur-sm sm:absolute sm:-top-6 sm:-left-2 sm:px-5 sm:py-3 2xl:-left-8">
               <p className="text-xs font-bold uppercase tracking-widest text-primary">{t.hero.iso}</p>
             </motion.div>
           </div>
@@ -142,7 +142,7 @@ function About() {
           <div className="mt-10 flex flex-wrap gap-10">
             <div>
               <div className="font-display text-6xl font-bold text-gradient">
-                <Counter to={20} />+
+                <Counter to={25} />+
               </div>
               <p className="text-muted-foreground">{t.about.yearsLabel}</p>
             </div>

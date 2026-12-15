@@ -11,12 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactsRouteImport } from './routes/contacts'
-import { Route as EuProjectsRouteImport } from './routes/eu-projects'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as SocialResponsibilityRouteImport } from './routes/social-responsibility'
 import { Route as LtIndexRouteImport } from './routes/lt/index'
 import { Route as LtContactsRouteImport } from './routes/lt/contacts'
-import { Route as LtEuProjectsRouteImport } from './routes/lt/eu-projects'
 import { Route as LtProductsRouteImport } from './routes/lt/products'
 import { Route as LtSocialResponsibilityRouteImport } from './routes/lt/social-responsibility'
 
@@ -28,11 +26,6 @@ const IndexRoute = IndexRouteImport.update({
 const ContactsRoute = ContactsRouteImport.update({
   id: '/contacts',
   path: '/contacts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EuProjectsRoute = EuProjectsRouteImport.update({
-  id: '/eu-projects',
-  path: '/eu-projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsRoute = ProductsRouteImport.update({
@@ -55,11 +48,6 @@ const LtContactsRoute = LtContactsRouteImport.update({
   path: '/lt/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LtEuProjectsRoute = LtEuProjectsRouteImport.update({
-  id: '/lt/eu-projects',
-  path: '/lt/eu-projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LtProductsRoute = LtProductsRouteImport.update({
   id: '/lt/products',
   path: '/lt/products',
@@ -74,11 +62,9 @@ const LtSocialResponsibilityRoute = LtSocialResponsibilityRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
-  '/eu-projects': typeof EuProjectsRoute
   '/products': typeof ProductsRoute
   '/social-responsibility': typeof SocialResponsibilityRoute
   '/lt/contacts': typeof LtContactsRoute
-  '/lt/eu-projects': typeof LtEuProjectsRoute
   '/lt/products': typeof LtProductsRoute
   '/lt/social-responsibility': typeof LtSocialResponsibilityRoute
   '/lt/': typeof LtIndexRoute
@@ -86,11 +72,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
-  '/eu-projects': typeof EuProjectsRoute
   '/products': typeof ProductsRoute
   '/social-responsibility': typeof SocialResponsibilityRoute
   '/lt/contacts': typeof LtContactsRoute
-  '/lt/eu-projects': typeof LtEuProjectsRoute
   '/lt/products': typeof LtProductsRoute
   '/lt/social-responsibility': typeof LtSocialResponsibilityRoute
   '/lt': typeof LtIndexRoute
@@ -99,11 +83,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
-  '/eu-projects': typeof EuProjectsRoute
   '/products': typeof ProductsRoute
   '/social-responsibility': typeof SocialResponsibilityRoute
   '/lt/contacts': typeof LtContactsRoute
-  '/lt/eu-projects': typeof LtEuProjectsRoute
   '/lt/products': typeof LtProductsRoute
   '/lt/social-responsibility': typeof LtSocialResponsibilityRoute
   '/lt/': typeof LtIndexRoute
@@ -113,11 +95,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contacts'
-    | '/eu-projects'
     | '/products'
     | '/social-responsibility'
     | '/lt/contacts'
-    | '/lt/eu-projects'
     | '/lt/products'
     | '/lt/social-responsibility'
     | '/lt/'
@@ -125,11 +105,9 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contacts'
-    | '/eu-projects'
     | '/products'
     | '/social-responsibility'
     | '/lt/contacts'
-    | '/lt/eu-projects'
     | '/lt/products'
     | '/lt/social-responsibility'
     | '/lt'
@@ -137,11 +115,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/contacts'
-    | '/eu-projects'
     | '/products'
     | '/social-responsibility'
     | '/lt/contacts'
-    | '/lt/eu-projects'
     | '/lt/products'
     | '/lt/social-responsibility'
     | '/lt/'
@@ -150,11 +126,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactsRoute: typeof ContactsRoute
-  EuProjectsRoute: typeof EuProjectsRoute
   ProductsRoute: typeof ProductsRoute
   SocialResponsibilityRoute: typeof SocialResponsibilityRoute
   LtContactsRoute: typeof LtContactsRoute
-  LtEuProjectsRoute: typeof LtEuProjectsRoute
   LtProductsRoute: typeof LtProductsRoute
   LtSocialResponsibilityRoute: typeof LtSocialResponsibilityRoute
   LtIndexRoute: typeof LtIndexRoute
@@ -174,13 +148,6 @@ declare module '@tanstack/react-router' {
       path: '/contacts'
       fullPath: '/contacts'
       preLoaderRoute: typeof ContactsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/eu-projects': {
-      id: '/eu-projects'
-      path: '/eu-projects'
-      fullPath: '/eu-projects'
-      preLoaderRoute: typeof EuProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products': {
@@ -211,13 +178,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LtContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lt/eu-projects': {
-      id: '/lt/eu-projects'
-      path: '/lt/eu-projects'
-      fullPath: '/lt/eu-projects'
-      preLoaderRoute: typeof LtEuProjectsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/lt/products': {
       id: '/lt/products'
       path: '/lt/products'
@@ -238,11 +198,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactsRoute: ContactsRoute,
-  EuProjectsRoute: EuProjectsRoute,
   ProductsRoute: ProductsRoute,
   SocialResponsibilityRoute: SocialResponsibilityRoute,
   LtContactsRoute: LtContactsRoute,
-  LtEuProjectsRoute: LtEuProjectsRoute,
   LtProductsRoute: LtProductsRoute,
   LtSocialResponsibilityRoute: LtSocialResponsibilityRoute,
   LtIndexRoute: LtIndexRoute,
