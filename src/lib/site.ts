@@ -89,9 +89,9 @@ export const PARTNERS = [
   { name: "SCW", url: "https://scwmed.com/", logo: "2016/04/SCV-logo-1.png" },
   { name: "SIS MEDICAL", url: "https://www.sis-medical.com/", logo: "2019/03/sis-logoo.png" },
   { name: "Pulnovo Medical", url: "https://www.pulnovomed.com", logo: "/partners/pulnovo-medical.png" },
+  { name: "AR Baltic Medical", url: "https://www.arbalticmed.com/", logo: "/partners/ar-baltic-medical.png" },
   { name: "Artivion", url: "https://artivion.com/", logo: "/partners/artivion.png" },
   { name: "InspireMD", url: "http://www.inspiremd.com/en/", logo: "2016/04/InspireMD-logo-1.png" },
-  { name: "AR Baltic Medical", url: "https://www.arbalticmed.com/", logo: "/partners/ar-baltic-medical.png" },
   { name: "PharmaCept GmbH", url: "http://pharmacept.com/en/", logo: "2019/02/acandis-formedics-copy-1.png" },
   { name: "Acandis GmbH", url: "https://www.acandis.com/start-1-en", logo: "2019/05/acandis-formedics.png" },
   { name: "Taewoong Medical", url: "https://www.taewoongmedical.com/in/index.php", logo: "2018/12/teawong-logo.png" },
@@ -117,11 +117,11 @@ type PartnerName = (typeof PARTNERS)[number]["name"];
 const AREAS: Record<Category, { icon: string; partners: PartnerName[] }> = {
   "Interventional cardiology": {
     icon: "2014/11/Intervencine-kardiologija_logo.png",
-    partners: ["Biosensors International", "Asahi Intecc", "Philips", "Cardia Inc.", "Concept Medical", "Penumbra Inc.", "CID", "SCW", "SIS MEDICAL", "Pulnovo Medical"],
+    partners: ["Biosensors International", "Asahi Intecc", "Philips", "Cardia Inc.", "Concept Medical", "Penumbra Inc.", "CID", "SCW", "SIS MEDICAL", "Pulnovo Medical", "AR Baltic Medical"],
   },
   "Interventional radiology": {
     icon: "2014/11/Intervencine-radiologija_logo.png",
-    partners: ["Artivion", "InspireMD", "Penumbra Inc.", "CID", "AR Baltic Medical", "PharmaCept GmbH", "Asahi Intecc", "Acandis GmbH"],
+    partners: ["Artivion", "InspireMD", "Penumbra Inc.", "CID", "AR Baltic Medical", "PharmaCept GmbH", "Asahi Intecc", "Acandis GmbH", "Concept Medical", "Philips"],
   },
   "Interventional neuroradiology": {
     icon: "/partners/icon-neuroradiology.svg",
