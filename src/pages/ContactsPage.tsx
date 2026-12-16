@@ -1,6 +1,7 @@
 import { CookieConsent } from "@/components/site/CookieConsent";
 import { MapEmbed } from "@/components/site/MapEmbed";
 import { PageHero } from "@/components/site/PageHero";
+import { PostalAddress } from "@/components/site/PostalAddress";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -36,7 +37,7 @@ export function ContactsPage() {
                   </div>
                   <address className="mt-6 space-y-1 text-base not-italic leading-relaxed text-muted-foreground">
                     {o.company && <p className="font-semibold text-foreground">{o.company}</p>}
-                    <p>{o.address}</p>
+                    <p><PostalAddress address={o.address} /></p>
                   </address>
                   <div className="mt-6 space-y-2">
                     <a href={o.phoneHref} className="font-display block text-xl font-semibold text-foreground transition hover:text-primary">
@@ -44,7 +45,7 @@ export function ContactsPage() {
                     </a>
                     {o.fax && (
                       <p className="text-sm text-muted-foreground">
-                        {t.offices.fax} {o.fax}
+                        {t.offices.fax} <span className="whitespace-nowrap">{o.fax}</span>
                       </p>
                     )}
                     <a href={`mailto:${o.email}`} className="block [overflow-wrap:anywhere] font-semibold text-primary underline-offset-4 hover:underline">
@@ -79,9 +80,9 @@ export function ContactsPage() {
               <div className="bg-gradient-brand space-y-5 p-8 text-primary-foreground sm:p-10 md:p-14">
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary-foreground/80">{t.contacts.headOffice}</p>
                 <h2 className="font-display text-2xl font-bold sm:text-3xl">{hq.company}</h2>
-                <p className="text-lg opacity-90">{hq.address}</p>
+                <p className="text-lg opacity-90"><PostalAddress address={hq.address} /></p>
                 <a href={hq.phoneHref} className="block text-xl font-semibold hover:underline">
-                  {t.nhif.phone} {hq.phone}
+                  {t.nhif.phone} <span className="whitespace-nowrap">{hq.phone}</span>
                 </a>
                 <a href={`mailto:${hq.email}`} className="block [overflow-wrap:anywhere] text-xl font-semibold hover:underline">
                   {t.nhif.email} {hq.email}

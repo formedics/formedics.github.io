@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { CookieConsent } from "@/components/site/CookieConsent";
+import { PostalAddress } from "@/components/site/PostalAddress";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -282,10 +283,10 @@ function Nhif() {
               <p>
                 <b>{hq.company}</b>
                 <br />
-                {hq.address}
+                <PostalAddress address={hq.address} />
               </p>
               <a href={hq.phoneHref} className="block text-xl font-semibold hover:underline">
-                {n.phone} {hq.phone}
+                {n.phone} <span className="whitespace-nowrap">{hq.phone}</span>
               </a>
               <a href={`mailto:${hq.email}`} className="block [overflow-wrap:anywhere] text-xl font-semibold hover:underline">
                 {n.email} {hq.email}

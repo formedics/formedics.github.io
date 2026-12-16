@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { PostalAddress } from "@/components/site/PostalAddress";
 import { openConsentSettings } from "@/lib/consent";
 import { useLocale, type SitePath } from "@/lib/i18n";
 import { OFFICES, W } from "@/lib/site";
@@ -44,15 +45,15 @@ export function SiteFooter() {
                 {t.offices[o.code]}
               </h3>
               {o.company && <p className="font-semibold text-navy-foreground/90">{o.company}</p>}
-              <p>{o.address}</p>
+              <p><PostalAddress address={o.address} /></p>
               <p className="mt-3">
                 <a href={o.phoneHref} className="transition hover:text-teal">
-                  {t.offices.phone} {o.phone}
+                  {t.offices.phone} <span className="whitespace-nowrap">{o.phone}</span>
                 </a>
               </p>
               {o.fax && (
                 <p>
-                  {t.offices.fax} {o.fax}
+                  {t.offices.fax} <span className="whitespace-nowrap">{o.fax}</span>
                 </p>
               )}
               <p>
