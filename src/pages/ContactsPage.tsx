@@ -47,7 +47,7 @@ export function ContactsPage() {
                         {t.offices.fax} {o.fax}
                       </p>
                     )}
-                    <a href={`mailto:${o.email}`} className="block break-all font-semibold text-primary underline-offset-4 hover:underline">
+                    <a href={`mailto:${o.email}`} className="block [overflow-wrap:anywhere] font-semibold text-primary underline-offset-4 hover:underline">
                       {o.email}
                     </a>
                   </div>
@@ -83,7 +83,7 @@ export function ContactsPage() {
                 <a href={hq.phoneHref} className="block text-xl font-semibold hover:underline">
                   {t.nhif.phone} {hq.phone}
                 </a>
-                <a href={`mailto:${hq.email}`} className="block break-all text-xl font-semibold hover:underline">
+                <a href={`mailto:${hq.email}`} className="block [overflow-wrap:anywhere] text-xl font-semibold hover:underline">
                   {t.nhif.email} {hq.email}
                 </a>
                 <p className="opacity-90">

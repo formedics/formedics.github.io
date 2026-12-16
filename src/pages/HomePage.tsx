@@ -287,7 +287,7 @@ function Nhif() {
               <a href={hq.phoneHref} className="block text-xl font-semibold hover:underline">
                 {n.phone} {hq.phone}
               </a>
-              <a href={`mailto:${hq.email}`} className="block break-all text-xl font-semibold hover:underline">
+              <a href={`mailto:${hq.email}`} className="block [overflow-wrap:anywhere] text-xl font-semibold hover:underline">
                 {n.email} {hq.email}
               </a>
               <p className="opacity-90">
